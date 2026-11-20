@@ -1,0 +1,339 @@
+
+[tsunami.song.Sample]
+	@info = ""
+	buf = ""
+	midi = ""
+	name = ""
+	ref_count = ""
+	tags = ""
+	type = ""
+	uid = ""
+	volume = ""
+
+[tsunami.song.Sample.__init__]
+	@info = ""
+	buf = ""
+	name = ""
+
+[tsunami.song.Sample.create_ref]
+	@info = ""
+	@return = ""
+
+[tsunami.song.Sample.get_value]
+	@info = ""
+	@return = ""
+	key = ""
+
+[tsunami.song.Sample.set_value]
+	@info = ""
+	key = ""
+	value = ""
+
+[tsunami.song.SampleRef]
+	@info = ""
+	origin = ""
+
+[tsunami.song.SampleRef.__init__]
+	@info = ""
+	sam = ""
+
+[tsunami.song.Song]
+	@info = ""
+	bars = ""
+	filename = ""
+	sample_rate = ""
+	samples = ""
+	secret_data = ""
+	tags = ""
+	tracks = ""
+	volume = ""
+
+[tsunami.song.Song.__init__]
+	@info = ""
+	sample_rate = ""
+	session = ""
+
+[tsunami.song.Song.add_bar]
+	@info = ""
+	b = ""
+	index = ""
+	mode = ""
+
+[tsunami.song.Song.add_pause]
+	@info = ""
+	index = ""
+	length = ""
+	mode = ""
+
+[tsunami.song.Song.add_sample]
+	@info = ""
+	s = ""
+
+[tsunami.song.Song.add_track]
+	@info = ""
+	@return = ""
+	index = ""
+	type = ""
+
+[tsunami.song.Song.begin_action_group]
+	@info = ""
+	name = ""
+
+[tsunami.song.Song.delete_bar]
+	@info = ""
+	affect_midi = ""
+	index = ""
+
+[tsunami.song.Song.delete_sample]
+	@info = ""
+	s = ""
+
+[tsunami.song.Song.delete_track]
+	@info = ""
+	index = ""
+
+[tsunami.song.Song.edit_bar]
+	@info = ""
+	b = ""
+	index = ""
+	mode = ""
+
+[tsunami.song.Song.end_action_group]
+	@info = ""
+
+[tsunami.song.Song.get_time_str]
+	@info = ""
+	@return = ""
+	t = ""
+
+[tsunami.song.Song.get_time_str_fuzzy]
+	@info = ""
+	@return = ""
+	dt = ""
+	t = ""
+
+[tsunami.song.Song.get_time_str_long]
+	@info = ""
+	@return = ""
+	t = ""
+
+[tsunami.song.Song.layers]
+	@info = ""
+	@return = ""
+
+[tsunami.song.Song.range]
+	@info = ""
+	@return = ""
+
+[tsunami.song.Song.redo]
+	@info = ""
+	@return = ""
+
+[tsunami.song.Song.reset_history]
+	@info = ""
+
+[tsunami.song.Song.time_track]
+	@info = ""
+	@return = ""
+
+[tsunami.song.Song.undo]
+	@info = ""
+	@return = ""
+
+[tsunami.song.SongSelection]
+	@info = ""
+	range_raw = ""
+
+[tsunami.song.SongSelection.__init__]
+	@info = ""
+	range_raw = ""
+
+[tsunami.song.SongSelection.has_bar]
+	@info = ""
+	@return = ""
+	b = ""
+
+[tsunami.song.SongSelection.has_layer]
+	@info = ""
+	@return = ""
+	t = ""
+
+[tsunami.song.SongSelection.has_marker]
+	@info = ""
+	@return = ""
+	m = ""
+
+[tsunami.song.SongSelection.has_note]
+	@info = ""
+	@return = ""
+	n = ""
+
+[tsunami.song.SongSelection.has_track]
+	@info = ""
+	@return = ""
+	t = ""
+
+[tsunami.song.SongSelection.range]
+	@info = ""
+	@return = ""
+
+[tsunami.song.Tag]
+	@info = ""
+	key = ""
+	value = ""
+
+[tsunami.song.Tag.__init__]
+	@info = ""
+	key = ""
+	value = ""
+
+[tsunami.song.Track]
+	@info = ""
+	fx = ""
+	instrument = ""
+	layers = ""
+	midi_fx = ""
+	muted = ""
+	name = ""
+	panning = ""
+	song = ""
+	synth = ""
+	type = ""
+	volume = ""
+
+[tsunami.song.Track.__init__]
+	@info = ""
+
+[tsunami.song.Track.add_effect]
+	@info = ""
+	effect = ""
+
+[tsunami.song.Track.delete_effect]
+	@info = ""
+	effect = ""
+
+[tsunami.song.Track.edit_effect]
+	@info = ""
+	effect = ""
+
+[tsunami.song.Track.enable_effect]
+	@info = ""
+	effect = ""
+	enabled = ""
+
+[tsunami.song.Track.nice_name]
+	@info = ""
+	@return = ""
+
+[tsunami.song.Track.set_effect_wetness]
+	@info = ""
+	effect = ""
+	enabled = ""
+
+[tsunami.song.Track.set_muted]
+	@info = ""
+	muted = ""
+
+[tsunami.song.Track.set_name]
+	@info = ""
+	name = ""
+
+[tsunami.song.Track.set_panning]
+	@info = ""
+	panning = ""
+
+[tsunami.song.Track.set_synthesizer]
+	@info = ""
+	synth = ""
+
+[tsunami.song.Track.set_volume]
+	@info = ""
+	volume = ""
+
+[tsunami.song.TrackLayer]
+	@info = ""
+	buffers = ""
+	markers = ""
+	midi = ""
+	samples = ""
+	track = ""
+	type = ""
+
+[tsunami.song.TrackLayer.__init__]
+	@info = ""
+
+[tsunami.song.TrackLayer.add_marker]
+	@info = ""
+	@return = ""
+	m = ""
+
+[tsunami.song.TrackLayer.add_midi_note]
+	@info = ""
+	n = ""
+
+[tsunami.song.TrackLayer.add_sample_ref]
+	@info = ""
+	@return = ""
+	pos = ""
+	sample = ""
+
+[tsunami.song.TrackLayer.delete_marker]
+	@info = ""
+	marker = ""
+
+[tsunami.song.TrackLayer.delete_midi_note]
+	@info = ""
+	n = ""
+
+[tsunami.song.TrackLayer.delete_sample_ref]
+	@info = ""
+	s = ""
+
+[tsunami.song.TrackLayer.edit_buffers]
+	@info = ""
+	@return = ""
+	buf = ""
+	r = ""
+
+[tsunami.song.TrackLayer.edit_buffers_finish]
+	@info = ""
+	a = ""
+
+[tsunami.song.TrackLayer.edit_marker]
+	@info = ""
+	marker = ""
+	range = ""
+	text = ""
+
+[tsunami.song.TrackLayer.edit_sample_ref]
+	@info = ""
+	mute = ""
+	s = ""
+	volume = ""
+
+[tsunami.song.TrackLayer.get_buffers]
+	@info = ""
+	buf = ""
+	r = ""
+
+[tsunami.song.TrackLayer.insert_midi_data]
+	@info = ""
+	midi = ""
+	offset = ""
+
+[tsunami.song.TrackLayer.read_buffers]
+	@info = ""
+	allow_ref = ""
+	buf = ""
+	r = ""
+
+[tsunami.song.TrackMarker]
+	@info = ""
+	fx = ""
+	range = ""
+	text = ""
+
+[tsunami.song.TrackMarker.__init__]
+	@info = ""
+	r = ""
+	t = ""

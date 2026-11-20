@@ -108,7 +108,7 @@ NewTrackDialog::NewTrackDialog(hui::Window *_parent, Session *s, SignalType init
 void NewTrackDialog::set_synthesizer(Synthesizer *s) {
 	synth = s;
 	synth_panel = create_synth_panel(synth.get(), session, this);
-	embed(synth_panel.get(), "g-synth", 0, 0);
+	embed("g-synth", 0, 0, synth_panel.get());
 }
 
 void NewTrackDialog::on_instrument() {

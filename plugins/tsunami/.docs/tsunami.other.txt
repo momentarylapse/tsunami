@@ -1,0 +1,221 @@
+
+[tsunami.other.Playback]
+	@info = ""
+	out_changed = ""
+	out_state_changed = ""
+	out_tick = ""
+	output_stream = ""
+	renderer = ""
+	signal_chain = ""
+
+[tsunami.other.Playback.__init__]
+	@info = ""
+
+[tsunami.other.Playback.get_pos]
+	@info = ""
+	@return = ""
+
+[tsunami.other.Playback.is_active]
+	@info = ""
+	@return = ""
+
+[tsunami.other.Playback.is_paused]
+	@info = ""
+	@return = ""
+
+[tsunami.other.Playback.play]
+	@info = ""
+
+[tsunami.other.Playback.prepare]
+	@info = ""
+	allow_loop = ""
+	r = ""
+
+[tsunami.other.Playback.set_loop]
+	@info = ""
+	loop = ""
+
+[tsunami.other.Playback.set_pos]
+	@info = ""
+	pos = ""
+
+[tsunami.other.Playback.unsubscribe]
+	@info = ""
+	handler = ""
+
+[tsunami.other.SignalChain]
+	@info = ""
+	name = ""
+	out_changed = ""
+	out_play_end_of_stream = ""
+	out_read_end_of_stream = ""
+	out_state_changed = ""
+	out_tick = ""
+	port_out = ""
+	session = ""
+
+[tsunami.other.SignalChain.__init__]
+	@info = ""
+	name = ""
+	session = ""
+
+[tsunami.other.SignalChain.add]
+	@info = ""
+
+[tsunami.other.SignalChain.add_basic]
+	@info = ""
+	@return = ""
+	name = ""
+	type = ""
+
+[tsunami.other.SignalChain.add_basic_as]
+	@info = ""
+	name = ""
+
+[tsunami.other.SignalChain.add_existing]
+	@info = ""
+	@return = ""
+	m = ""
+
+[tsunami.other.SignalChain.add_synth]
+	@info = ""
+	@return = ""
+	name = ""
+
+[tsunami.other.SignalChain.command]
+	@info = ""
+	@return = ""
+	cmd = ""
+	param = ""
+
+[tsunami.other.SignalChain.connect]
+	@info = ""
+	source = ""
+	source_port = ""
+	target = ""
+	target_port = ""
+
+[tsunami.other.SignalChain.delete]
+	@info = ""
+	m = ""
+
+[tsunami.other.SignalChain.disconnect]
+	@info = ""
+	source = ""
+	source_port = ""
+	target = ""
+	target_port = ""
+
+[tsunami.other.SignalChain.find_connected]
+	@info = ""
+	@return = ""
+	direction = ""
+	m = ""
+	port = ""
+
+[tsunami.other.SignalChain.is_active]
+	@info = ""
+	@return = ""
+
+[tsunami.other.SignalChain.is_prepared]
+	@info = ""
+	@return = ""
+
+[tsunami.other.SignalChain.reset_state]
+	@info = ""
+
+[tsunami.other.SignalChain.set_buffer_size]
+	@info = ""
+	size = ""
+
+[tsunami.other.SignalChain.set_update_dt]
+	@info = ""
+	dt = ""
+
+[tsunami.other.SignalChain.start]
+	@info = ""
+
+[tsunami.other.SignalChain.stop]
+	@info = ""
+
+[tsunami.other.SongRenderer]
+	@info = ""
+	name = ""
+	out_changed = ""
+	out_play_end_of_stream = ""
+	out_read_end_of_stream = ""
+	out_state_changed = ""
+	out_tick = ""
+	output = ""
+	port_out = ""
+	session = ""
+
+[tsunami.other.SongRenderer.__init__]
+	@info = ""
+	s = ""
+
+[tsunami.other.SongRenderer.get_beat_source]
+	@info = ""
+	@return = ""
+
+[tsunami.other.SongRenderer.get_pos]
+	@info = ""
+	@return = ""
+
+[tsunami.other.SongRenderer.range]
+	@info = ""
+	@return = ""
+
+[tsunami.other.SongRenderer.read]
+	@info = ""
+	@return = ""
+	b = ""
+
+[tsunami.other.SongRenderer.render]
+	@info = ""
+	buf = ""
+	r = ""
+
+[tsunami.other.SongRenderer.set_loop]
+	@info = ""
+	l = ""
+
+[tsunami.other.SongRenderer.set_pos]
+	@info = ""
+	pos = ""
+
+[tsunami.other.SongRenderer.set_range]
+	@info = ""
+	r = ""
+
+[tsunami.other.Storage]
+	@info = ""
+	current_directory = ""
+
+[tsunami.other.Storage.__init__]
+	@info = ""
+
+[tsunami.other.Storage.load]
+	@info = ""
+	@return = ""
+	filename = ""
+	s = ""
+
+[tsunami.other.Storage.load_buffer]
+	@info = ""
+	@return = ""
+	filename = ""
+
+[tsunami.other.Storage.save]
+	@info = ""
+	@return = ""
+	filename = ""
+	s = ""
+
+[tsunami.other.Storage.save_via_renderer]
+	@info = ""
+	@return = ""
+	filename = ""
+	num_samples = ""
+	source = ""
+	tags = ""

@@ -1,0 +1,61 @@
+
+[tsunami]
+	@info = ""
+
+[tsunami.ChooseModule]
+	@info = ""
+	@return = ""
+	old_name = ""
+	parent = ""
+	session = ""
+	type = ""
+
+[tsunami.SelectSample]
+	@info = ""
+	@return = ""
+	old = ""
+	panel = ""
+	session = ""
+
+[tsunami.TrackRenderBuffer]
+	@info = ""
+	dummy = ""
+
+[tsunami.TrackRenderBuffer.__init__]
+	@info = ""
+	dummy = ""
+
+[tsunami.Tsunami]
+	@info = ""
+	clipboard = ""
+
+[tsunami.TsunamiPlugin]
+	@info = ""
+	args = ""
+	name = ""
+	out_changed = ""
+	out_play_end_of_stream = ""
+	out_read_end_of_stream = ""
+	out_state_changed = ""
+	out_tick = ""
+	port_out = ""
+	session = ""
+
+[tsunami.TsunamiPlugin.__init__]
+	@info = ""
+
+[tsunami.TsunamiPlugin.on_draw_post]
+	@info = ""
+	p = ""
+
+[tsunami.TsunamiPlugin.on_start]
+	@info = ""
+
+[tsunami.TsunamiPlugin.on_stop]
+	@info = ""
+
+[tsunami.TsunamiPlugin.stop]
+	@info = ""
+
+[tsunami.init_app]
+	@info = ""

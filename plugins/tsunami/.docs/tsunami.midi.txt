@@ -1,0 +1,133 @@
+
+[tsunami.midi.Instrument]
+	@info = ""
+	string_pitch = ""
+	type = ""
+
+[tsunami.midi.Instrument.__init__]
+	@info = ""
+
+[tsunami.midi.Instrument.enumerate]
+	@info = ""
+	@return = ""
+
+[tsunami.midi.Instrument.get]
+	@info = ""
+	@return = ""
+	name = ""
+
+[tsunami.midi.Instrument.name]
+	@info = ""
+	@return = ""
+
+[tsunami.midi.MidiEvent]
+	@info = ""
+	clef_position = ""
+	flags = ""
+	pitch = ""
+	pos = ""
+	raw = ""
+	stringno = ""
+	volume = ""
+
+[tsunami.midi.MidiEvent.__init__]
+	@info = ""
+	_pitch = ""
+	_pos = ""
+	_volume = ""
+
+[tsunami.midi.MidiEvent.is_note_off]
+	@info = ""
+	@return = ""
+
+[tsunami.midi.MidiEvent.is_note_on]
+	@info = ""
+	@return = ""
+
+[tsunami.midi.MidiEvent.is_special]
+	@info = ""
+	@return = ""
+
+[tsunami.midi.MidiEventBuffer]
+	@info = ""
+	num = ""
+	samples = ""
+
+[tsunami.midi.MidiEventBuffer.__init__]
+	@info = ""
+
+[tsunami.midi.MidiEventBuffer.add_metronome_click]
+	@info = ""
+	level = ""
+	pos = ""
+	volume = ""
+
+[tsunami.midi.MidiEventBuffer.add_note]
+	@info = ""
+	n = ""
+
+[tsunami.midi.MidiEventBuffer.get_events]
+	@info = ""
+	@return = ""
+	r = ""
+
+[tsunami.midi.MidiEventBuffer.get_notes]
+	@info = ""
+	@return = ""
+	r = ""
+
+[tsunami.midi.MidiEventBuffer.get_range]
+	@info = ""
+	@return = ""
+
+[tsunami.midi.MidiNote]
+	@info = ""
+	clef_position = ""
+	flags = ""
+	modifier = ""
+	pitch = ""
+	range = ""
+	stringno = ""
+	volume = ""
+
+[tsunami.midi.MidiNote.__init__]
+	@info = ""
+	_pitch = ""
+	_volume = ""
+	r = ""
+
+[tsunami.midi.MidiNote.copy]
+	@info = ""
+	@return = ""
+	offset = ""
+
+[tsunami.midi.MidiNote.is]
+	@info = ""
+	@return = ""
+	mask = ""
+
+[tsunami.midi.MidiNote.set]
+	@info = ""
+	mask = ""
+
+[tsunami.midi.MidiNoteBuffer]
+	@info = ""
+	num = ""
+	samples = ""
+
+[tsunami.midi.MidiNoteBuffer.__init__]
+	@info = ""
+
+[tsunami.midi.MidiNoteBuffer.get_events]
+	@info = ""
+	@return = ""
+	r = ""
+
+[tsunami.midi.MidiNoteBuffer.get_notes]
+	@info = ""
+	@return = ""
+	r = ""
+
+[tsunami.midi.MidiNoteBuffer.get_range]
+	@info = ""
+	@return = ""

@@ -1,0 +1,190 @@
+
+[tsunami.common.AudioBuffer]
+	@info = ""
+	c = ""
+	channels = ""
+	length = ""
+	offset = ""
+	peaks = ""
+
+[tsunami.common.AudioBuffer.__init__]
+	@info = ""
+
+[tsunami.common.AudioBuffer.add]
+	@info = ""
+	offset = ""
+	source = ""
+	volume = ""
+
+[tsunami.common.AudioBuffer.auto_generate_channels]
+	@info = ""
+
+[tsunami.common.AudioBuffer.clear]
+	@info = ""
+
+[tsunami.common.AudioBuffer.get_spectrum]
+	@info = ""
+	samples = ""
+	spec_l = ""
+	spec_r = ""
+
+[tsunami.common.AudioBuffer.range]
+	@info = ""
+	@return = ""
+
+[tsunami.common.AudioBuffer.resize]
+	@info = ""
+	length = ""
+
+[tsunami.common.AudioBuffer.scale]
+	@info = ""
+	factor = ""
+
+[tsunami.common.AudioBuffer.set]
+	@info = ""
+	source = ""
+	target_offset = ""
+	volume = ""
+
+[tsunami.common.AudioBuffer.set_as_ref]
+	@info = ""
+	length = ""
+	offset = ""
+	source = ""
+
+[tsunami.common.AudioBuffer.set_channels]
+	@info = ""
+	channels = ""
+
+[tsunami.common.Range]
+	@info = ""
+	length = ""
+	offset = ""
+
+[tsunami.common.Range.__init__]
+	@info = ""
+	length = ""
+	offset = ""
+
+[tsunami.common.Range.covers]
+	@info = ""
+	@return = ""
+	o = ""
+
+[tsunami.common.Range.end]
+	@info = ""
+	@return = ""
+
+[tsunami.common.Range.inside]
+	@info = ""
+	@return = ""
+	pos = ""
+
+[tsunami.common.Range.overlaps]
+	@info = ""
+	@return = ""
+	o = ""
+
+[tsunami.common.Range.start]
+	@info = ""
+	@return = ""
+
+[tsunami.common.RangeTo]
+	@info = ""
+	@return = ""
+	end = ""
+	start = ""
+
+[tsunami.common.RingBuffer]
+	@info = ""
+
+[tsunami.common.RingBuffer.PeekMode]
+	@info = ""
+
+[tsunami.common.RingBuffer.PeekMode.all]
+	@info = ""
+	@return = ""
+	type = ""
+
+[tsunami.common.RingBuffer.PeekMode.from_int]
+	@info = ""
+	@return = ""
+	i = ""
+
+[tsunami.common.RingBuffer.PeekMode.parse]
+	@info = ""
+	@return = ""
+	label = ""
+	type = ""
+
+[tsunami.common.RingBuffer.__init__]
+	@info = ""
+	size = ""
+
+[tsunami.common.RingBuffer.available]
+	@info = ""
+	@return = ""
+
+[tsunami.common.RingBuffer.clear]
+	@info = ""
+
+[tsunami.common.RingBuffer.peek]
+	@info = ""
+	b = ""
+	mode = ""
+	size = ""
+
+[tsunami.common.RingBuffer.read]
+	@info = ""
+	b = ""
+
+[tsunami.common.RingBuffer.read_ref]
+	@info = ""
+	b = ""
+	size = ""
+
+[tsunami.common.RingBuffer.read_ref_done]
+	@info = ""
+	b = ""
+
+[tsunami.common.RingBuffer.write]
+	@info = ""
+	b = ""
+
+[tsunami.common.RingBuffer.write_ref]
+	@info = ""
+	b = ""
+	size = ""
+
+[tsunami.common.RingBuffer.write_ref_done]
+	@info = ""
+	b = ""
+
+[tsunami.common.SignalType]
+	@info = ""
+
+[tsunami.common.SignalType.all]
+	@info = ""
+	@return = ""
+	type = ""
+
+[tsunami.common.SignalType.from_int]
+	@info = ""
+	@return = ""
+	i = ""
+
+[tsunami.common.SignalType.parse]
+	@info = ""
+	@return = ""
+	label = ""
+	type = ""
+
+[tsunami.common.amp2db]
+	@info = ""
+	@return = ""
+	amp = ""
+
+[tsunami.common.db2amp]
+	@info = ""
+	@return = ""
+	db = ""

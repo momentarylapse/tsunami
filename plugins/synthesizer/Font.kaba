@@ -8,11 +8,11 @@ struct MidiFont
 	var name: string
 	var song: Song* = nil
 	var sub: shared[Session]
-	
+
 	func __init__()
 	func __init__(_name: string)
 		name = _name
-	
+
 	func mut load(session: Session)
 		if song
 			return
@@ -23,7 +23,7 @@ struct MidiFont
 			s.song = new Song(s, DEFAULT_SAMPLE_RATE)
 			song = weak(s.song)
 			let _ = s.storage.load(s.song, os.app_directory_dynamic | "Midi Fonts/{{name}}.nami")
-	
+
 	func mut instruments(session: Session) -> string[]
 		load(session)
 		var ii: string[]
@@ -32,7 +32,7 @@ struct MidiFont
 				if t.type == SignalType.MIDI
 					ii.add(t.name)
 		return ii
-	
+
 	func mut get_synth(session: Session, name: string) -> xfer[Synthesizer]
 		load(session)
 		for _s in song
@@ -49,19 +49,19 @@ struct MidiFont
 class FontList
 	var fonts: MidiFont[]
 	var dummy: MidiFont
-	
+
 	func find(name: string) -> int?
 		for i=>f in fonts
 			if f.name == name
 				return i
 		return nil
-		
+
 	func get_names() -> string[]
 		var list: string[]
 		for s in fonts
 			list.add(s.name)
 		return list
-		
+
 	func mut instruments(session: Session, name: string) -> string[]
 		for mut f in fonts
 			if f.name == name
@@ -76,7 +76,7 @@ class FontList
 			for x in find(name)
 				continue
 			fonts.add(MidiFont(name))
-	
+
 	func mut get(session: Session, name: string) -> MidiFont&
 		update()
 		for n in find(name)
@@ -85,7 +85,7 @@ class FontList
 			if len(name) > 0
 				session.e("midi font not found: '{{name}}'")
 			return &dummy
-	
+
 	func mut get_synth(session: Session, name: string, instrument: string) -> xfer[Synthesizer]
 		var font = get(session, name)
 		return font.get_synth(session, instrument)
@@ -112,7 +112,7 @@ class FontSynthesizer extends Synthesizer
 		for mut s in synth
 			s.events = events
 			s.render(buf)
-	
+
 	func override reset_state()
 		for mut s in synth
 			s.reset_state()
@@ -126,12 +126,15 @@ class FontPanel extends ConfigPanel
 	func override __init__(_s: Module)
 		#super.__init__(_s)
 		sc := &c.config
-		add_grid("!expandx", 0, 0, "grid")
-		set_target("grid")
-		add_label("Set", 0 ,0, "")
-		add_combo_box("!expandx", 1, 0, "sets")
-		add_label("Instrument", 0 ,1, "")
-		add_combo_box("!expandx", 1, 1, "instruments")
+		from_source("
+Panel ? ''
+	Grid grid '' expandx
+		Label ? 'Set'
+		ComboBox sets '' expandx
+		---|
+		Label ? 'Instrument'
+		ComboBox instruments '' expandx")
+
 		event("sets", on_select)
 		event("instruments", on_instruments)
 
@@ -161,8 +164,8 @@ class FontPanel extends ConfigPanel
 				matching = true
 		if not matching
 			set_int("instruments", 0)
-		
-		
+
+
 	func mut on_select()
 		let n = get_int("") - 1
 		var new_name: string
@@ -172,7 +175,7 @@ class FontPanel extends ConfigPanel
 			sc.name = new_name
 			changed()
 			update()
-	
+
 	func mut on_instruments()
 		let n = get_int("")
 		sc.instrument = ""

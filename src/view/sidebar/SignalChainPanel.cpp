@@ -105,7 +105,7 @@ void SignalChainPanel::set_module(Module *m) {
 	if (m) {
 		module_panel = new ModulePanel(m, parent, ConfigPanelMode::FixedHeight | ConfigPanelMode::Profiles |
 												  ConfigPanelMode::Replace);
-		embed(module_panel, "grid-module", 0, 0);
+		embed("grid-module", 0, 0, module_panel);
 	} else {
 		//session->set_mode(EditMode::SignalChain);
 	}

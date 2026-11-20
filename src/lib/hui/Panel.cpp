@@ -420,7 +420,7 @@ void Panel::embed_source(const string &buffer, const string &parent_id, int x, i
 }
 
 // TODO shared<> auto-cast...
-void Panel::embed(shared<Panel> panel, const string &parent_id, int x, int y) {
+void Panel::embed(const string& target, int x, int y, shared<Panel> panel) {
 	if (!panel)
 		return;
 	if (!panel->root_control) {
@@ -434,9 +434,9 @@ void Panel::embed(shared<Panel> panel, const string &parent_id, int x, int y) {
 	if (orig != panel)
 		msg_error("hmmm, something's fishy..." + id + " : " + panel->id);
 
-	set_target(parent_id);
-	if (parent_id.num > 0 and !_get_control_(parent_id))
-		msg_error(parent_id + " not found...embed");
+	set_target(target);
+	if (target.num > 0 and !_get_control_(target))
+		msg_error(target + " not found...embed");
 	_insert_control_(panel->root_control, x, y);
 	panel->root_control->panel = panel.get();
 
@@ -448,7 +448,7 @@ void Panel::embed(shared<Panel> panel, const string &parent_id, int x, int y) {
 #endif
 }
 
-void Panel::unembed(Panel *p) {
+void Panel::unembed(Panel* p) {
 	if (p->parent != this)
 		msg_error("Panel.unembed(): p.parent != this: " + p->id);
 

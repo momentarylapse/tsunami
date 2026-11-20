@@ -317,14 +317,14 @@ TsunamiWindow::TsunamiWindow(Session *_session) :
 
 	// side bar
 	side_bar = new SideBar(session, this);
-	embed(side_bar.get(), "root-grid", 2, 0);
+	embed("root-grid", 2, 0, side_bar.get());
 
 
 	side_bar->out_changed >> in_update;
 
 	// bottom bar
 	bottom_bar = new BottomBar(session, this);
-	embed(bottom_bar.get(), "main-grid", 0, 1);
+	embed("main-grid", 0, 1, bottom_bar.get());
 
 	view->out_settings_changed >> in_update;
 	view->out_selection_changed >> in_update;
@@ -1138,7 +1138,7 @@ void TsunamiWindow::set_big_panel(ModulePanel* p) {
 		set_target("root-grid");
 		//add_paned("!expandx", 0, 0, "plugin-grid");
 		add_grid("", 0, 0, "plugin-grid");
-		embed(big_module_panel.get(), "plugin-grid", 0, 0);
+		embed("plugin-grid", 0, 0, big_module_panel.get());
 	}
 }
 

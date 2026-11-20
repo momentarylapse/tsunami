@@ -265,7 +265,7 @@ hui::AppStatus Tsunami::handle_arguments(const Array<string> &args) {
 				dlg->add_grid("", 0, 0, "root");
 				ConfigPanel::_hidden_parent_ = dlg;
 				auto *p = m->create_panel();
-				dlg->embed(p, "root", 0,0);
+				dlg->embed("root", 0,0, p);
 				hui::fly(dlg);
 			} else {
 				msg_error("unknown type: " + a[0] + " (try fx|mfx|synth|vis)");

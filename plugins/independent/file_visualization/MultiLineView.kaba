@@ -63,9 +63,9 @@ class MLVDialog extends hui.Dialog
 				---|
 				ListView tracks 'Track\\Classical\\TAB' format=tCC")
 		set_target(":header:")
-		add_button("", 0, 0, "play")
+		add_control("Button", "", 0, 0, "play")
 		set_image("play", "hui:media-play")
-		add_button("", 0, 1, "config")
+		add_control("Button", "", 0, 1, "config")
 		set_image("config", "hui:properties")
 
 		for i=>t in session.song.tracks

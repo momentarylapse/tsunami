@@ -36,7 +36,7 @@ class Equalizer15 extends AudioEffect
 
 	func mut equalize(out b: float[])
 		let sample_rate = session.sample_rate()
-	
+
 		# transform
 		let len2 = len(b) / 2 + 1
 		f.resize(len2)
@@ -50,7 +50,7 @@ class Equalizer15 extends AudioEffect
 			let ff = config.factor[i] / len(b)
 			for j in j0:j1
 				f[j] = f[j] * ff
-		
+
 		# transform back
 		fft.c2r_inv(f, b)
 
@@ -58,7 +58,7 @@ class Equalizer15 extends AudioEffect
 		for mut c in buf.c
 			equalize(c)
 		f.clear()
-	
+
 	func override create_panel() -> xfer[ConfigPanel]
 		return new Equalizer15Panel(self)
 
@@ -66,22 +66,22 @@ class Equalizer15Panel extends ConfigPanel
 	var override c: Equalizer15&
 
 	func override __init__(_eq: Module)
-		add_grid("", 0, 1, "grid")
+		add_control("Grid", "", 0, 1, "grid")
 		set_target("grid")
 		for i in 0:NUM_BANDS
-			add_slider("!expandy,vertical,height=200", i, 0, "slider_{{i}}")
+			add_control("Slider", "!expandy,vertical,height=200", i, 0, "slider_{{i}}")
 			#add_string("slider_" + i, "0.5:0")
-		add_label("20", 0, 1, "")
-		add_label("54", 2, 1, "")
-		add_label("140", 4, 1, "")
-		add_label("390", 6, 1, "")
-		add_label("1k", 8, 1, "")
-		add_label("2k8", 10, 1, "")
-		add_label("7k5", 12, 1, "")
-		add_label("20k", 14, 1, "")
-	
+		add_control("Label", "20", 0, 1, "")
+		add_control("Label", "54", 2, 1, "")
+		add_control("Label", "140", 4, 1, "")
+		add_control("Label", "390", 6, 1, "")
+		add_control("Label", "1k", 8, 1, "")
+		add_control("Label", "2k8", 10, 1, "")
+		add_control("Label", "7k5", 12, 1, "")
+		add_control("Label", "20k", 14, 1, "")
+
 		event("*", on_event)
-	
+
 		update()
 
 	func mut on_event()
@@ -90,8 +90,8 @@ class Equalizer15Panel extends ConfigPanel
 			if e.id == ("slider_{{i}}")
 				c.config.factor[i] = get_float("") * 2
 				changed()
-		
+
 	func override update()
 		for i in 0:NUM_BANDS
 			set_float("slider_{{i}}", c.config.factor[i] / 2)
-	
+

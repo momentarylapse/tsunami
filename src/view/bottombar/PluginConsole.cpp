@@ -60,7 +60,7 @@ void PluginConsole::on_add_plugin(TsunamiPlugin *plugin) {
 	p->set_func_delete([plugin] {
 		plugin->stop_request();
 	});
-	embed(p, "panel-grid", next_x ++, 0);
+	embed("panel-grid", next_x ++, 0, p);
 	panels.add(p);
 	hide_control("no-plugins-label", true);
 	hide_control("scroller", false);

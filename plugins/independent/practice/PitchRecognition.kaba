@@ -9,17 +9,17 @@ class PitchRecognitionPanel extends ConfigPanel
 	var override c: PitchRecognition&
 	#var note_error: float
 	var runner: int
-	
+
 	func override __init__(_p: Module)
-		add_drawing_area("", 5, 5, "drawing")
-	
+		add_control("DrawingArea", "", 5, 5, "drawing")
+
 		event_x("drawing", "hui:draw", on_draw)
-		
+
 		runner = hui.run_repeated(0.05, on_update)
-	
+
 	func override __delete__()
 		hui.cancel_runner(runner)
-		
+
 	func on_update()
 		redraw("drawing")
 
@@ -44,20 +44,20 @@ class PitchRecognitionPanel extends ConfigPanel
 		p.set_color(theme.background)
 		p.set_font_size(12)
 		p.draw_rect([0, p.width, 0, p.height])
-	
+
 		draw_volume(p)
-	
+
 		let r = min(p.width / 2 - 40.0, p.height - 40.0)
 		let r1 = r - 5
 		let r2 = r + 5
 		let x = float(p.width) / 2
 		let y = float(p.height) - 10
-	
+
 		p.set_color(theme.text_soft1)
 		for i in 0:9
 			var w = i * 0.125 * pi - pi / 2
 			p.draw_line([x + r1 * sin(w), y - r1 * cos(w)], [x + r2 * sin(w), y - r2 * cos(w)])
-	
+
 		p.set_color(theme.text)
 		if c.pitch_detector.loud_enough
 			let (note, error) = get_note(c.pitch_detector.frequency)
@@ -70,20 +70,20 @@ class PitchRecognitionPanel extends ConfigPanel
 			p.draw_str([x - 30, y - 20], "too quiet")
 
 class PitchRecognition extends TsunamiPlugin
-	
-	var chain: shared![SignalChain]
+
+	var chain: shared[SignalChain]
 	var pitch_detector: shared![PitchDetector]
-	
+
 	func override on_start()
 		chain = session.create_signal_chain("pitch-recognition")
-		var input = chain.add_basic(Module.Type.STREAM, "AudioInput")
-		pitch_detector = chain.add[PitchDetector]()
-		var out = chain.add_basic(Module.Type.PLUMBING, "MidiSucker")
-		chain.connect(input, 0, pitch_detector, 0)
-		chain.connect(pitch_detector, 0, out, 0)
-		
-		chain.start()
-	
+		var input = chain!.add_basic(Module.Type.STREAM, "AudioInput")
+		pitch_detector = chain!.add[PitchDetector]()
+		var out = chain!.add_basic(Module.Type.PLUMBING, "MidiSucker")
+		chain!.connect(input, 0, pitch_detector, 0)
+		chain!.connect(pitch_detector, 0, out, 0)
+
+		chain!.start()
+
 	func override mut create_panel() -> xfer[ConfigPanel]
 		return new PitchRecognitionPanel(self)
-	
+

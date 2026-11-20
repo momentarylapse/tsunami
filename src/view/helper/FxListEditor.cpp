@@ -124,7 +124,7 @@ void FxListEditor::select_module(Module *m) {
 				track->delete_midi_effect(fx);
 			});
 		}
-		panel->embed(config_panel.get(), config_grid_id, 0, 0);
+		panel->embed(config_grid_id, 0, 0, config_panel.get());
 
 		m->out_death >> create_sink([this] {
 			select_module(nullptr);
@@ -132,7 +132,7 @@ void FxListEditor::select_module(Module *m) {
 	} else {
 		// dummy panel to keep the size allocation for the animation
 		config_panel = new ModulePanel(dummy_module.get(), panel, module_panel_mode);
-		panel->embed(config_panel.get(), config_grid_id, 0, 0);
+		panel->embed(config_grid_id, 0, 0, config_panel.get());
 	}
 
 	update_list_selection();

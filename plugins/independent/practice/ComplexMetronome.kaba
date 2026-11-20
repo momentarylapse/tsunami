@@ -44,16 +44,16 @@ class MetronomePanel extends ConfigPanel
 	var chain: shared![SignalChain]
 	#Metronome* metro
 	var fraction_prev: float
-	
+
 	var fullscreen: bool
 	var allow_blink_background: bool
 	var allow_blink_number: bool
 	var mode: AnimationMode
 	var popup_menu: owned![hui.Menu]
 	var sr_id = -1
-	
+
 	var dot: BlurredDot
-	
+
 	func __init__(session: Session, _source: shared![BeatSource], _chain: shared![SignalChain], _metro: Metronome)
 		super.__init__(_metro)
 		from_source("
@@ -65,14 +65,14 @@ Grid ? '' vertical
 		source = _source
 		chain = _chain
 		fraction_prev = 0
-		
-		embed(source.create_panel(), "config", 0, 0)
-		
+
+		embed("config", 0, 0, source.create_panel())
+
 		fullscreen = false
 		mode = AnimationMode.from_int(hui.app_config.get_int("Plugins/Metronome/Mode", int(AnimationMode.BOUNCE_WALK)))
 		allow_blink_background = hui.app_config.get_bool("Plugins/Metronome/AllowBlinkBackground", true)
 		allow_blink_number = hui.app_config.get_bool("Plugins/Metronome/AllowBlinkNumber", true)
-		
+
 		popup_menu = new hui.Menu(&self)
 		popup_menu.add_checkable("Blink background", "blink-background")
 		popup_menu.add_checkable("Blink number", "blink-number")
@@ -81,62 +81,62 @@ Grid ? '' vertical
 		sub_mode.add_checkable("Bounce", "mode-bounce")
 		sub_mode.add_checkable("Bounce walk", "mode-bounce-walk")
 		popup_menu.add_sub_menu("Animation", "sub-menu-mode", give(sub_mode))
-	
+
 		event_x("area", "hui:draw", on_draw)
 		event_x("area", "hui:left-button-down", on_area_left_button_down)
 		event_x("area", "hui:right-button-down", on_area_right_button_down)
-		
+
 		event("blink-background", on_blink_background)
 		event("blink-number", on_blink_number)
 		event("mode-circle", on_mode_circle)
 		event("mode-bounce", on_mode_bounce)
 		event("mode-bounce-walk", on_mode_bounce_walk)
 		#event("fullscreen", on_fullscreen)
-		
+
 		expand("config", true)
 		sr_id = hui.run_repeated(UPDATE_DT, on_update)
-	
+
 	func on_update()
 		redraw("area")
-	
+
 	func override __delete__()
 		hui.cancel_runner(sr_id)
-	
+
 	func mut on_draw(p: hui.Painter)
 		var w: float = p.width
 		var h: float = p.height
 		var x0 = w / 2
 		var y0 = h / 2
 		var r = min(x0, y0) * 0.9
-		
+
 		var beat_fraction = source.beat_fraction()
 		var cur_beat = source.cur_beat()
 		var num_beats = source.beats_per_bar()
-		
+
 		var closeness = beat_fraction*2-1
 		if beat_fraction < 0.5
 			closeness = 1 - beat_fraction*2
 		var bar_fraction = (cur_beat + beat_fraction) / num_beats
-		
+
 		# background
 		var bg = theme.background
 		if allow_blink_background
 			bg = Color.mix(Color.RED, theme.background, 1 - MAX_BACKGROUND_REDNESS*pow(closeness, 15))
 		p.set_color(bg)
 		p.draw_rect([0, w, 0, h])
-		
+
 		if mode == AnimationMode.CIRCLE
 			# circle
 			p.set_line_width(r*0.05)
 			p.set_color(Color.mix(theme.grid, theme.background, 0.5))
 			p.set_fill(false)
 			p.draw_circle([x0, y0], r)
-		
+
 			# top point
 			p.set_fill(true)
 			p.set_color(theme.text_soft3)
 			p.draw_circle([x0, y0 - r], r*0.07)
-		
+
 			# moving point
 			var t = beat_fraction - 0.5
 			var phi = 2 *pi * (2*t*t*t + t/2)
@@ -154,7 +154,7 @@ Grid ? '' vertical
 					p.draw_circle([w * tx, y0 + r], r*0.05)
 				else
 					p.draw_circle([w * tx, y0 + r], r*0.03)
-			
+
 			var t = beat_fraction
 			var tx = loop(bar_fraction + 0.5/num_beats, 0, 1)
 			if w*tx < dot.pos.x
@@ -162,7 +162,7 @@ Grid ? '' vertical
 			else
 				dot.move(w*tx, y0 + r - 2*abs(sin(t*pi)) * r)
 			dot.draw(p, theme.text, r*0.1)
-		
+
 		# beat number
 		var fs = r * 0.5
 		if allow_blink_number
@@ -182,9 +182,9 @@ Grid ? '' vertical
 				p.set_color(theme.text_soft2)
 			p.set_font_size(fs)
 			p.draw_str([x0-fs*0.4, y0-fs/2], str(cur_beat + 1))
-		
+
 		fraction_prev = beat_fraction
-	
+
 	func mut on_area_left_button_down()
 		if weak(chain)
 			if chain.is_active()
@@ -192,7 +192,7 @@ Grid ? '' vertical
 			else
 				chain.start()
 		redraw("area")
-	
+
 	func mut on_area_right_button_down()
 		popup_menu.check("blink-background", allow_blink_background)
 		popup_menu.check("blink-number", allow_blink_number)
@@ -200,54 +200,54 @@ Grid ? '' vertical
 		popup_menu.check("mode-bounce", mode == AnimationMode.BOUNCE)
 		popup_menu.check("mode-bounce-walk", mode == AnimationMode.BOUNCE_WALK)
 		popup_menu.popup(&self)
-	
+
 	func mut on_blink_background()
 		allow_blink_background = not allow_blink_background
 		hui.app_config["Plugins/Metronome/AllowBlinkBackground"] = allow_blink_background
-	
+
 	func mut on_blink_number()
 		allow_blink_number = not allow_blink_number
 		hui.app_config["Plugins/Metronome/AllowBlinkNumber"] = allow_blink_number
-	
+
 	func mut on_mode_circle()
 		mode = AnimationMode.CIRCLE
 		hui.app_config["Plugins/Metronome/Mode"] = int(mode)
-	
+
 	func mut on_mode_bounce()
 		mode = AnimationMode.BOUNCE
 		hui.app_config["Plugins/Metronome/Mode"] = int(mode)
-	
+
 	func mut on_mode_bounce_walk()
 		mode = AnimationMode.BOUNCE_WALK
 		hui.app_config["Plugins/Metronome/Mode"] = int(mode)
-	
+
 	#void on_fullscreen()
 #		fullscreen = !fullscreen
 #		set_fullscreen(fullscreen)
 #		#show_control()
 
 class Metronome extends TsunamiPlugin
-	var chain: shared![SignalChain]
+	var chain: shared[SignalChain]
 	var source: shared![BeatSource]
-	
+
 	func override on_start()
 		chain = session.create_signal_chain("metronome")
-		source = chain.add_basic_as[BeatSource](Module.Type.BEAT_SOURCE, "Complex Metronome")
-		
-		var beat_midifier = chain.add_basic(Module.Type.PLUMBING, "BeatMidifier")
-		var synth = chain.add_basic(Module.Type.SYNTHESIZER, "")
-		var output = chain.add_basic(Module.Type.STREAM, "AudioOutput")
-		
-		chain.connect(source, 0, beat_midifier, 0)
-		chain.connect(beat_midifier, 0, synth, 0)
-		chain.connect(synth, 0, output, 0)
-		
-		chain.set_buffer_size(1024)
-		#chain.set_update_dt(UPDATE_DT)
-		chain.start()
+		source = chain!.add_basic_as[BeatSource](Module.Type.BEAT_SOURCE, "Complex Metronome")
+
+		var beat_midifier = chain!.add_basic(Module.Type.PLUMBING, "BeatMidifier")
+		var synth = chain!.add_basic(Module.Type.SYNTHESIZER, "")
+		var output = chain!.add_basic(Module.Type.STREAM, "AudioOutput")
+
+		chain!.connect(source, 0, beat_midifier, 0)
+		chain!.connect(beat_midifier, 0, synth, 0)
+		chain!.connect(synth, 0, output, 0)
+
+		chain!.set_buffer_size(1024)
+		#chain!.set_update_dt(UPDATE_DT)
+		chain!.start()
 
 	func override create_panel() -> xfer[ConfigPanel]
-		return new MetronomePanel(session, source, chain, self)
-		
+		return new MetronomePanel(session, source, chain!, self)
+
 	func override on_stop()
 		chain = nil

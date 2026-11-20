@@ -66,7 +66,7 @@ void _dummy() {}
 
 
 void export_package_hui(kaba::IExporter* e) {
-	e->package_info("hui", "9");
+	e->package_info("hui", "10");
 
 	e->declare_class_size("Menu", sizeof(hui::Menu));
 	e->link_class_func("Menu.__init__", &hui::Menu::__init__);
@@ -97,29 +97,8 @@ void export_package_hui(kaba::IExporter* e) {
 	e->link_class_func("Panel.activate", &hui::Panel::activate);
 	e->link_class_func("Panel.is_active", &hui::Panel::is_active);
 	e->link_class_func("Panel.from_source", &hui::Panel::from_source);
-	e->link_class_func("Panel.add_button", &hui::Panel::add_button);
-	e->link_class_func("Panel.add_toggle_button", &hui::Panel::add_toggle_button);
-	e->link_class_func("Panel.add_check_box", &hui::Panel::add_check_box);
-	e->link_class_func("Panel.add_label", &hui::Panel::add_label);
-	e->link_class_func("Panel.add_edit", &hui::Panel::add_edit);
-	e->link_class_func("Panel.add_multiline_edit", &hui::Panel::add_multiline_edit);
-	e->link_class_func("Panel.add_group", &hui::Panel::add_group);
-	e->link_class_func("Panel.add_combo_box", &hui::Panel::add_combo_box);
-	e->link_class_func("Panel.add_tab_control", &hui::Panel::add_tab_control);
+	e->link_class_func("Panel.add_control", &hui::Panel::add_control);
 	e->link_class_func("Panel.set_target", &hui::Panel::set_target);
-	e->link_class_func("Panel.add_list_view", &hui::Panel::add_list_view);
-	e->link_class_func("Panel.add_tree_view", &hui::Panel::add_tree_view);
-	e->link_class_func("Panel.add_icon_view", &hui::Panel::add_icon_view);
-	e->link_class_func("Panel.add_progress_bar", &hui::Panel::add_progress_bar);
-	e->link_class_func("Panel.add_slider", &hui::Panel::add_slider);
-	e->link_class_func("Panel.add_drawing_area", &hui::Panel::add_drawing_area);
-	e->link_class_func("Panel.add_grid", &hui::Panel::add_grid);
-	e->link_class_func("Panel.add_spin_button", &hui::Panel::add_spin_button);
-	e->link_class_func("Panel.add_radio_button", &hui::Panel::add_radio_button);
-	e->link_class_func("Panel.add_scroller", &hui::Panel::add_scroller);
-	e->link_class_func("Panel.add_expander", &hui::Panel::add_expander);
-	e->link_class_func("Panel.add_separator", &hui::Panel::add_separator);
-	e->link_class_func("Panel.add_paned", &hui::Panel::add_paned);
 	e->link_class_func("Panel.embed", &hui::Panel::embed);
 	e->link_class_func("Panel.unembed", &hui::Panel::unembed);
 	e->link_class_func("Panel.set_string", &hui::Panel::set_string);

@@ -1,0 +1,845 @@
+
+[tsunami.modules.AudioAccumulator]
+	@info = ""
+	buffer = ""
+	input = ""
+	name = ""
+	out_changed = ""
+	out_play_end_of_stream = ""
+	out_read_end_of_stream = ""
+	out_state_changed = ""
+	out_tick = ""
+	output = ""
+	port_out = ""
+	samples_skipped = ""
+	session = ""
+
+[tsunami.modules.AudioAccumulator.__init__]
+	@info = ""
+
+[tsunami.modules.AudioEffect]
+	@info = ""
+	apply_to_whole_buffer = ""
+	input = ""
+	name = ""
+	out_changed = ""
+	out_play_end_of_stream = ""
+	out_read_end_of_stream = ""
+	out_state_changed = ""
+	out_tick = ""
+	output = ""
+	port_out = ""
+	session = ""
+	source = ""
+	wetness = ""
+
+[tsunami.modules.AudioEffect.__init__]
+	@info = ""
+
+[tsunami.modules.AudioEffect.process]
+	@info = ""
+	buf = ""
+
+[tsunami.modules.AudioEffect.read]
+	@info = ""
+	@return = ""
+	buf = ""
+
+[tsunami.modules.AudioEffect.read_audio]
+	@info = ""
+	@return = ""
+	buf = ""
+	port = ""
+
+[tsunami.modules.AudioSource]
+	@info = ""
+	name = ""
+	out_changed = ""
+	out_play_end_of_stream = ""
+	out_read_end_of_stream = ""
+	out_state_changed = ""
+	out_tick = ""
+	output = ""
+	port_out = ""
+	session = ""
+
+[tsunami.modules.AudioSource.__init__]
+	@info = ""
+
+[tsunami.modules.AudioSource.read]
+	@info = ""
+	@return = ""
+	buf = ""
+
+[tsunami.modules.AudioSource.read_audio]
+	@info = ""
+	@return = ""
+	buf = ""
+	port = ""
+
+[tsunami.modules.AudioVisualizer]
+	@info = ""
+	chunk_size = ""
+	input = ""
+	name = ""
+	out_changed = ""
+	out_play_end_of_stream = ""
+	out_read_end_of_stream = ""
+	out_state_changed = ""
+	out_tick = ""
+	output = ""
+	port_out = ""
+	ring_buffer = ""
+	session = ""
+
+[tsunami.modules.AudioVisualizer.__init__]
+	@info = ""
+
+[tsunami.modules.AudioVisualizer.process]
+	@info = ""
+	buf = ""
+
+[tsunami.modules.AudioVisualizer.read_audio]
+	@info = ""
+	@return = ""
+	buf = ""
+	port = ""
+
+[tsunami.modules.AudioVisualizer.set_chunk_size]
+	@info = ""
+	chunk_size = ""
+
+[tsunami.modules.BeatMidifier]
+	@info = ""
+	bh_midi = ""
+	input = ""
+	name = ""
+	out_changed = ""
+	out_play_end_of_stream = ""
+	out_read_end_of_stream = ""
+	out_state_changed = ""
+	out_tick = ""
+	output = ""
+	port_out = ""
+	session = ""
+	volume = ""
+
+[tsunami.modules.BeatMidifier.__init__]
+	@info = ""
+
+[tsunami.modules.BeatMidifier.read]
+	@info = ""
+	@return = ""
+	midi = ""
+
+[tsunami.modules.BeatSource]
+	@info = ""
+	name = ""
+	out_changed = ""
+	out_play_end_of_stream = ""
+	out_read_end_of_stream = ""
+	out_state_changed = ""
+	out_tick = ""
+	output = ""
+	port_out = ""
+	session = ""
+
+[tsunami.modules.BeatSource.__init__]
+	@info = ""
+
+[tsunami.modules.BeatSource.beat_fraction]
+	@info = ""
+	@return = ""
+
+[tsunami.modules.BeatSource.beats_per_bar]
+	@info = ""
+	@return = ""
+
+[tsunami.modules.BeatSource.cur_bar]
+	@info = ""
+	@return = ""
+
+[tsunami.modules.BeatSource.cur_beat]
+	@info = ""
+	@return = ""
+
+[tsunami.modules.BeatSource.read]
+	@info = ""
+	@return = ""
+	beats = ""
+	samples = ""
+
+[tsunami.modules.BeatSource.read_beats]
+	@info = ""
+	@return = ""
+	beats = ""
+	port = ""
+	samples = ""
+
+[tsunami.modules.ConfigPanel]
+	@info = ""
+	c = ""
+	win = ""
+
+[tsunami.modules.ConfigPanel.__init__]
+	@info = ""
+	c = ""
+
+[tsunami.modules.ConfigPanel.changed]
+	@info = ""
+
+[tsunami.modules.ConfigPanel.create_sink]
+	@info = ""
+	@return = ""
+	f = ""
+
+[tsunami.modules.ConfigPanel.set_large]
+	@info = ""
+	large = ""
+
+[tsunami.modules.ConfigPanel.update]
+	@info = ""
+
+[tsunami.modules.CreateAudioEffect]
+	@info = ""
+	@return = ""
+	name = ""
+	session = ""
+
+[tsunami.modules.CreateAudioSource]
+	@info = ""
+	@return = ""
+	name = ""
+	session = ""
+
+[tsunami.modules.CreateBeatMidifier]
+	@info = ""
+	@return = ""
+	session = ""
+
+[tsunami.modules.CreateBeatSource]
+	@info = ""
+	@return = ""
+	name = ""
+	session = ""
+
+[tsunami.modules.CreateMidiEffect]
+	@info = ""
+	@return = ""
+	name = ""
+	session = ""
+
+[tsunami.modules.CreateMidiSource]
+	@info = ""
+	@return = ""
+	name = ""
+	session = ""
+
+[tsunami.modules.CreateModule]
+	@info = ""
+	session = ""
+
+[tsunami.modules.CreateModuleBasic]
+	@info = ""
+	@return = ""
+	name = ""
+	session = ""
+	type = ""
+
+[tsunami.modules.CreateModuleX]
+	@info = ""
+	@return = ""
+	session = ""
+	type = ""
+
+[tsunami.modules.CreateSynthesizer]
+	@info = ""
+	@return = ""
+	name = ""
+	session = ""
+
+[tsunami.modules.DummySynthesizer]
+	@info = ""
+	active_pitch = ""
+	auto_generate_stereo = ""
+	delta_phi = ""
+	events = ""
+	freq = ""
+	input = ""
+	instrument = ""
+	keep_notes = ""
+	name = ""
+	out_changed = ""
+	out_play_end_of_stream = ""
+	out_read_end_of_stream = ""
+	out_state_changed = ""
+	out_tick = ""
+	output = ""
+	port_out = ""
+	render_by_ref = ""
+	sample_rate = ""
+	session = ""
+
+[tsunami.modules.DummySynthesizer.__init__]
+	@info = ""
+
+[tsunami.modules.DummySynthesizer.create_pitch_renderer]
+	@info = ""
+	@return = ""
+	pitch = ""
+
+[tsunami.modules.DummySynthesizer.render]
+	@info = ""
+	buf = ""
+
+[tsunami.modules.EnvelopeADSR]
+	@info = ""
+	just_killed = ""
+
+[tsunami.modules.EnvelopeADSR.__init__]
+	@info = ""
+
+[tsunami.modules.EnvelopeADSR.end]
+	@info = ""
+
+[tsunami.modules.EnvelopeADSR.get]
+	@info = ""
+	@return = ""
+
+[tsunami.modules.EnvelopeADSR.read]
+	@info = ""
+	@return = ""
+	n = ""
+
+[tsunami.modules.EnvelopeADSR.reset]
+	@info = ""
+
+[tsunami.modules.EnvelopeADSR.set]
+	@info = ""
+	sample_rate = ""
+	sustain = ""
+	t_attack = ""
+	t_decay = ""
+	t_release = ""
+
+[tsunami.modules.EnvelopeADSR.set2]
+	@info = ""
+	initial = ""
+	peak = ""
+
+[tsunami.modules.EnvelopeADSR.start]
+	@info = ""
+	volume = ""
+
+[tsunami.modules.MidiAccumulator]
+	@info = ""
+	buffer = ""
+	input = ""
+	name = ""
+	out_changed = ""
+	out_play_end_of_stream = ""
+	out_read_end_of_stream = ""
+	out_state_changed = ""
+	out_tick = ""
+	output = ""
+	port_out = ""
+	session = ""
+
+[tsunami.modules.MidiAccumulator.__init__]
+	@info = ""
+
+[tsunami.modules.MidiEffect]
+	@info = ""
+	input = ""
+	name = ""
+	out_changed = ""
+	out_play_end_of_stream = ""
+	out_read_end_of_stream = ""
+	out_state_changed = ""
+	out_tick = ""
+	output = ""
+	port_out = ""
+	session = ""
+
+[tsunami.modules.MidiEffect.__init__]
+	@info = ""
+
+[tsunami.modules.MidiEffect.process]
+	@info = ""
+	midi = ""
+
+[tsunami.modules.MidiEffect.read_midi]
+	@info = ""
+	@return = ""
+	midi = ""
+	port = ""
+
+[tsunami.modules.MidiEventStreamer]
+	@info = ""
+	bh_midi = ""
+	loop = ""
+	midi = ""
+	name = ""
+	offset = ""
+	out_changed = ""
+	out_play_end_of_stream = ""
+	out_read_end_of_stream = ""
+	out_state_changed = ""
+	out_tick = ""
+	output = ""
+	port_out = ""
+	session = ""
+
+[tsunami.modules.MidiEventStreamer.__init__]
+	@info = ""
+
+[tsunami.modules.MidiEventStreamer.read]
+	@info = ""
+	@return = ""
+	midi = ""
+
+[tsunami.modules.MidiEventStreamer.reset_state]
+	@info = ""
+
+[tsunami.modules.MidiEventStreamer.set_data]
+	@info = ""
+	midi = ""
+
+[tsunami.modules.MidiEventStreamer.set_pos]
+	@info = ""
+	offset = ""
+
+[tsunami.modules.MidiProduceData]
+	@info = ""
+	bar = ""
+	beat_no = ""
+
+[tsunami.modules.MidiProduceData.__init__]
+	@info = ""
+	bar = ""
+	beat_no = ""
+
+[tsunami.modules.MidiSource]
+	@info = ""
+	bh_midi = ""
+	name = ""
+	out_changed = ""
+	out_play_end_of_stream = ""
+	out_read_end_of_stream = ""
+	out_state_changed = ""
+	out_tick = ""
+	output = ""
+	port_out = ""
+	session = ""
+
+[tsunami.modules.MidiSource.__init__]
+	@info = ""
+
+[tsunami.modules.MidiSource.note]
+	@info = ""
+	beats = ""
+	pitch = ""
+	volume = ""
+
+[tsunami.modules.MidiSource.note_x]
+	@info = ""
+	beat_partition = ""
+	beats = ""
+	pitch = ""
+	sub_beats = ""
+	volume = ""
+
+[tsunami.modules.MidiSource.on_produce]
+	@info = ""
+	@return = ""
+	data = ""
+
+[tsunami.modules.MidiSource.read]
+	@info = ""
+	@return = ""
+	midi = ""
+
+[tsunami.modules.MidiSource.read_midi]
+	@info = ""
+	@return = ""
+	midi = ""
+	port = ""
+
+[tsunami.modules.MidiSource.skip]
+	@info = ""
+	beats = ""
+
+[tsunami.modules.MidiSource.skip_x]
+	@info = ""
+	beat_partition = ""
+	beats = ""
+	sub_beats = ""
+
+[tsunami.modules.Module]
+	@info = ""
+	name = ""
+	out_changed = ""
+	out_play_end_of_stream = ""
+	out_read_end_of_stream = ""
+	out_state_changed = ""
+	out_tick = ""
+	port_out = ""
+	session = ""
+
+[tsunami.modules.Module.Command]
+	@info = ""
+
+[tsunami.modules.Module.Command.all]
+	@info = ""
+	@return = ""
+	type = ""
+
+[tsunami.modules.Module.Command.from_int]
+	@info = ""
+	@return = ""
+	i = ""
+
+[tsunami.modules.Module.Command.parse]
+	@info = ""
+	@return = ""
+	label = ""
+	type = ""
+
+[tsunami.modules.Module.Config]
+	@info = ""
+
+[tsunami.modules.Module.Config.__init__]
+	@info = ""
+
+[tsunami.modules.Module.Config.auto_conf]
+	@info = ""
+	@return = ""
+	name = ""
+
+[tsunami.modules.Module.Config.from_string]
+	@info = ""
+	s = ""
+	session = ""
+
+[tsunami.modules.Module.Config.reset]
+	@info = ""
+
+[tsunami.modules.Module.Config.to_string]
+	@info = ""
+	@return = ""
+
+[tsunami.modules.Module.InPort]
+	@info = ""
+	name = ""
+	source = ""
+	type = ""
+
+[tsunami.modules.Module.InPort.__init__]
+	@info = ""
+
+[tsunami.modules.Module.InPort.disconnect]
+	@info = ""
+
+[tsunami.modules.Module.OutPort]
+	@info = ""
+	name = ""
+	type = ""
+
+[tsunami.modules.Module.OutPort.__init__]
+	@info = ""
+
+[tsunami.modules.Module.OutPort.connect]
+	@info = ""
+	source = ""
+
+[tsunami.modules.Module.OutPort.read_audio]
+	@info = ""
+	@return = ""
+	buf = ""
+
+[tsunami.modules.Module.OutPort.read_beats]
+	@info = ""
+	@return = ""
+	beats = ""
+	samples = ""
+
+[tsunami.modules.Module.OutPort.read_midi]
+	@info = ""
+	@return = ""
+	midi = ""
+
+[tsunami.modules.Module.SampleCountMode]
+	@info = ""
+
+[tsunami.modules.Module.SampleCountMode.all]
+	@info = ""
+	@return = ""
+	type = ""
+
+[tsunami.modules.Module.SampleCountMode.from_int]
+	@info = ""
+	@return = ""
+	i = ""
+
+[tsunami.modules.Module.SampleCountMode.parse]
+	@info = ""
+	@return = ""
+	label = ""
+	type = ""
+
+[tsunami.modules.Module.Type]
+	@info = ""
+
+[tsunami.modules.Module.Type.all]
+	@info = ""
+	@return = ""
+	type = ""
+
+[tsunami.modules.Module.Type.from_int]
+	@info = ""
+	@return = ""
+	i = ""
+
+[tsunami.modules.Module.Type.parse]
+	@info = ""
+	@return = ""
+	label = ""
+	type = ""
+
+[tsunami.modules.Module.__init__]
+	@info = ""
+	sub_type = ""
+	type = ""
+
+[tsunami.modules.Module.changed]
+	@info = ""
+
+[tsunami.modules.Module.command]
+	@info = ""
+	@return = ""
+	cmd = ""
+	param = ""
+
+[tsunami.modules.Module.config_from_any]
+	@info = ""
+	a = ""
+	version = ""
+
+[tsunami.modules.Module.config_from_string]
+	@info = ""
+	s = ""
+	version = ""
+
+[tsunami.modules.Module.config_to_any]
+	@info = ""
+	@return = ""
+
+[tsunami.modules.Module.config_to_string]
+	@info = ""
+	@return = ""
+
+[tsunami.modules.Module.copy]
+	@info = ""
+	@return = ""
+
+[tsunami.modules.Module.create_panel]
+	@info = ""
+	@return = ""
+
+[tsunami.modules.Module.create_sink]
+	@info = ""
+	@return = ""
+	f = ""
+
+[tsunami.modules.Module.get_config]
+	@info = ""
+	@return = ""
+
+[tsunami.modules.Module.on_config]
+	@info = ""
+
+[tsunami.modules.Module.read_audio]
+	@info = ""
+	@return = ""
+	buf = ""
+	port = ""
+
+[tsunami.modules.Module.read_beats]
+	@info = ""
+	@return = ""
+	beats = ""
+	port = ""
+	samples = ""
+
+[tsunami.modules.Module.read_midi]
+	@info = ""
+	@return = ""
+	midi = ""
+	port = ""
+
+[tsunami.modules.Module.reset_config]
+	@info = ""
+
+[tsunami.modules.Module.reset_state]
+	@info = ""
+
+[tsunami.modules.Module.unsubscribe]
+	@info = ""
+	handler = ""
+
+[tsunami.modules.PitchDetector]
+	@info = ""
+	bh_midi = ""
+	frequency = ""
+	input = ""
+	loud_enough = ""
+	name = ""
+	out_changed = ""
+	out_play_end_of_stream = ""
+	out_read_end_of_stream = ""
+	out_state_changed = ""
+	out_tick = ""
+	output = ""
+	pitch = ""
+	port_out = ""
+	session = ""
+	volume = ""
+
+[tsunami.modules.PitchDetector.__init__]
+	@info = ""
+
+[tsunami.modules.PitchDetector.process]
+	@info = ""
+	buf = ""
+	midi = ""
+
+[tsunami.modules.PitchDetector.read]
+	@info = ""
+	@return = ""
+	midi = ""
+
+[tsunami.modules.PitchRenderer]
+	@info = ""
+	delta_phi = ""
+	pitch = ""
+	synth = ""
+
+[tsunami.modules.PitchRenderer.__init__]
+	@info = ""
+	pitch = ""
+	synth = ""
+
+[tsunami.modules.PitchRenderer.on_config]
+	@info = ""
+
+[tsunami.modules.PitchRenderer.on_end]
+	@info = ""
+
+[tsunami.modules.PitchRenderer.on_start]
+	@info = ""
+	volume = ""
+
+[tsunami.modules.PitchRenderer.render]
+	@info = ""
+	@return = ""
+	buf = ""
+
+[tsunami.modules.Session]
+	@info = ""
+	id = ""
+	playback = ""
+	song = ""
+	storage = ""
+	view = ""
+	win = ""
+
+[tsunami.modules.Session.__init__]
+	@info = ""
+
+[tsunami.modules.Session.create_child]
+	@info = ""
+	@return = ""
+
+[tsunami.modules.Session.create_signal_chain]
+	@info = ""
+	@return = ""
+	name = ""
+
+[tsunami.modules.Session.e]
+	@info = ""
+	msg = ""
+
+[tsunami.modules.Session.i]
+	@info = ""
+	msg = ""
+
+[tsunami.modules.Session.load_signal_chain]
+	@info = ""
+	@return = ""
+	filename = ""
+
+[tsunami.modules.Session.remove_signal_chain]
+	@info = ""
+	chain = ""
+
+[tsunami.modules.Session.sample_rate]
+	@info = ""
+	@return = ""
+
+[tsunami.modules.Session.w]
+	@info = ""
+	msg = ""
+
+[tsunami.modules.Synthesizer]
+	@info = ""
+	active_pitch = ""
+	auto_generate_stereo = ""
+	delta_phi = ""
+	events = ""
+	freq = ""
+	input = ""
+	instrument = ""
+	keep_notes = ""
+	name = ""
+	out_changed = ""
+	out_play_end_of_stream = ""
+	out_read_end_of_stream = ""
+	out_state_changed = ""
+	out_tick = ""
+	output = ""
+	port_out = ""
+	render_by_ref = ""
+	sample_rate = ""
+	session = ""
+
+[tsunami.modules.Synthesizer.__init__]
+	@info = ""
+
+[tsunami.modules.Synthesizer.create_pitch_renderer]
+	@info = ""
+	@return = ""
+	pitch = ""
+
+[tsunami.modules.Synthesizer.on_config]
+	@info = ""
+
+[tsunami.modules.Synthesizer.read_audio]
+	@info = ""
+	@return = ""
+	buf = ""
+	port = ""
+
+[tsunami.modules.Synthesizer.render]
+	@info = ""
+	buf = ""
+
+[tsunami.modules.Synthesizer.reset_state]
+	@info = ""
+
+[tsunami.modules.Synthesizer.set_instrument]
+	@info = ""
+	i = ""
+
+[tsunami.modules.Synthesizer.set_sample_rate]
+	@info = ""
+	sample_rate = ""

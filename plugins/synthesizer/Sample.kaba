@@ -30,14 +30,14 @@ class SampleRenderer extends PitchRenderer
 				events.remove(to_del[len(to_del)-1-i])
 			return len(events) > 0
 		return false
-	
+
 
 class SampleSynthesizer extends Synthesizer
 	var config: SampleConfig
-	
+
 	func override create_pitch_renderer(pitch: i32) -> xfer[PitchRenderer]
 		return new SampleRenderer(self, pitch)
-	
+
 	func override create_panel() -> xfer[ConfigPanel]
 		return new SamplePanel(self)
 
@@ -46,7 +46,7 @@ class SamplePanel extends ConfigPanel
 	var override c: SampleSynthesizer&
 	func override __init__(_s: Module)
 		sc := &c.config
-		add_list_view("!expandx,format=ttti\\Index\\Note\\Sample\\Preview", 0, 0, "list")
+		add_control("ListView", "!expandx,format=ttti\\Index\\Note\\Sample\\Preview", 0, 0, "list")
 		event("list", on_select)
 
 	func override update()
@@ -59,7 +59,7 @@ class SamplePanel extends ConfigPanel
 					name = s.origin.name
 					preview = get_sample_preview(s.origin, c.session.view)
 			set_string("list", "{{i}}\\{{pitch_name_pretty(i)}}\\{{name}}\\{{preview}}")
-		
+
 	func mut on_select()
 		var n = get_int("")
 		if n < 0

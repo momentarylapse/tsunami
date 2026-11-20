@@ -109,8 +109,8 @@ public:
 	void embed_source(const string &source, const string &parent_id, int x, int y);
 	void embed_resource(const layout::Resource &c, const string &parent_id, int x, int y);
 	void _embed_resource(const string &ns, const layout::Resource &c, const string &parent_id, int x, int y);
-	void embed(shared<Panel> panel, const string &parent_id, int x, int y);
-	void unembed(Panel *p);
+	void embed(const string& target_id, int x, int y, shared<Panel> panel);
+	void unembed(Panel* p);
 
 // using controls
 	// string

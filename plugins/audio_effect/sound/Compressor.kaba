@@ -25,8 +25,8 @@ class Compressor extends AudioEffect
 			attack = 0.01
 			release = 0.1
 	var config: Config
-	
-	
+
+
 	var gain_r, gain_l: float
 	var squares_r: float[]
 	var squares_l: float[]
@@ -43,7 +43,7 @@ class Compressor extends AudioEffect
 	func compress(out b: float[], out squares: float[], out gain: float)
 		var bmin = pow(10, MIN_DB/20)
 		for i in 0:len(b)
-		
+
 			# in level (filtered)
 			squares[i % len(squares)] = b[i]*b[i]
 			var rms = sqrt(sum(squares) / len(squares) * 2)
@@ -52,14 +52,14 @@ class Compressor extends AudioEffect
 			var in_level = MIN_DB
 			if rms > bmin
 				in_level = log(rms) / log(10) * 20
-		
+
 			# out level
 			var out_level = in_level
 			for j in 1:len(config.curve)
 				if (in_level >= config.curve[j - 1].x) and (in_level <= config.curve[j].x)
 					out_level = config.curve[j - 1].y + (config.curve[j].y - config.curve[j - 1].y) * (in_level - config.curve[j - 1].x) / (config.curve[j].x - config.curve[j - 1].x)
 					break
-			
+
 			# slow gain changes
 			var cur_gain = out_level - in_level
 			if cur_gain > gain
@@ -72,7 +72,7 @@ class Compressor extends AudioEffect
 					gain = cur_gain
 				else
 					gain -= dgain_attack
-			
+
 			# apply gain
 			b[i] *= pow(10, gain / 20)
 
@@ -82,7 +82,7 @@ class Compressor extends AudioEffect
 	func override process(out buf: AudioBuffer)
 		dgain_attack = 10 / (config.attack * session.sample_rate())
 		dgain_release = 10 / (config.release * session.sample_rate())
-		
+
 		compress(buf.c[0], squares_l, gain_l)
 		if buf.channels >= 2
 			compress(buf.c[1], squares_r, gain_r)
@@ -97,12 +97,12 @@ class CompressorGrid extends Grid
 	func override on_draw(p: hui.Painter)
 		var fi: FloatInterpolator
 		config.fill_inter(fi)
-	
+
 		# curve
 		draw_curve(p, fi, true)
 		for i=>cc in config.curve
 			draw_point2(p, cc, selected == i, hover == i)
-			
+
 	func override on_left_button_down_outside()
 		selected = nil
 
@@ -124,7 +124,7 @@ class CompressorGrid extends Grid
 				selected = i
 				redraw()
 				break
-	
+
 	func point_x_constraint(i: int) -> (float,float)
 		if i == 0
 			return (MIN_DB, MIN_DB)
@@ -145,7 +145,7 @@ class CompressorGrid extends Grid
 		# mouse over?
 			hover = get_hover()
 		redraw()
-	
+
 	func get_hover() -> int?
 		for i=>cp in config.curve
 			if mouse_over_point2(cp)
@@ -169,30 +169,31 @@ class CompressorPanel extends ConfigPanel
 	var override c: Compressor&
 	var grid: CompressorGrid
 	func override __init__(_fx: Module)
-		add_grid("", 0, 0, "table1")
-		set_target("table1")
-		add_drawing_area("!grabfocus,height=200,expandy\\", 0, 0, "drawing_area")
-		add_grid("!noexpandy", 0, 1, "table2")
-		set_target("table2")
-		add_label("!right,disabled\\Attack", 0, 0, "")
-		add_spin_button("!range=0:100:0.1\\", 1, 0, "attack")
-		add_label("ms", 2, 0, "")
-		add_label("!right,disabled\\Release", 3, 0, "")
-		add_spin_button("!range=0:1000:0.1\\", 4, 0, "release")
-		add_label("ms", 5, 0, "")
-		
+		from_source("
+Panel ? ''
+	Grid table1 ''
+		DrawingArea drawing_area '' grabfocus height=200 expandy
+		---|
+		Grid table2 '' noexpandy
+			Label ? 'Attack' right disabled
+			SpinButton attack '' range=0:100:0.1
+			Label ? 'ms'
+			Label ? 'Release' right disabled
+			SpinButton release '' range=0:1000:0.1
+			Label ? 'ms'")
+
 		grid.config := &c.config
 		grid.cp := &self
-		
+
 		event("attack", on_edit)
 		event("release", on_edit)
-	
+
 		grid.init(self, "drawing_area")
 		grid.x_axis.set(MIN_DB, 0, false, "dB")
 		grid.y_axis.set(MIN_DB, 0, false, "dB")
-	
+
 		update()
-	
+
 	func override update()
 		grid.redraw()
 		set_float("attack", grid.config.attack * 1000)
@@ -202,4 +203,4 @@ class CompressorPanel extends ConfigPanel
 		grid.config.attack = get_float("attack") / 1000.0
 		grid.config.release = get_float("release") / 1000.0
 		changed()
-		
+

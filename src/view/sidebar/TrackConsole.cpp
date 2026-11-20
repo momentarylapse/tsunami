@@ -133,7 +133,7 @@ void TrackConsole::load_data() {
 			synth_panel = create_dummy_synth_panel();
 		hide_control("l-no-synth", show_synth);
 		hide_control("synth", !show_synth);
-		embed(synth_panel, "synth", 0, 0);
+		embed("synth", 0, 0, synth_panel);
 
 		if (track->fx.num > 0)
 			set_string("link-to-fx", format(_("%d effects active"), track->fx.num));

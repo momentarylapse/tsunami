@@ -28,13 +28,13 @@ struct Peak
 		pitch = _pitch
 		gain = _gain
 		q = _q
-	
+
 	func z(g0: float) -> vec2
 		return [pitch_to_freq(pitch), gain + g0]
 	#float q()
 		# ~ (f1 - f0) / f0 = f1/f0 - 1
 	#	return pow(2, width/12) - 1
-	
+
 	func create_filter(out f: BiquadFilter, sample_rate: float)
 		let freq = pitch_to_freq(pitch)
 		f.create(mode, freq, q, gain, sample_rate)
@@ -75,13 +75,13 @@ class Equalizer extends AudioEffect
 	var config: Config
 
 	var filter: BiquadFilter[]
-	
+
 	func override on_config()
 		filter.clear()
 		filter.resize(len(config.peaks))
 		for stage=>p in config.peaks
 			p.create_filter(filter[stage], session.sample_rate())
-	
+
 	func override reset_state()
 		for mut f in filter
 			f.reset()
@@ -89,11 +89,11 @@ class Equalizer extends AudioEffect
 	func override process(out buf: AudioBuffer)
 		# global gain
 		buf.scale(db_to_factor(config.gain))
-		
+
 		# eq
 		for mut f in filter
 			f.apply(buf)
-		
+
 		# visualization
 		for mut g in grid
 			g.set_buffer(buf)
@@ -114,9 +114,9 @@ class EqualizerGrid extends Grid
 	var sample_rate: float
 	var hover, selected: (HoverType, int)
 	var spectrum: SpectrumCurve
-	
+
 	var menu: owned[hui.Menu]
-	
+
 	func mut init2()
 		panel.event("add-peak", on_add_peak)
 		panel.event("add-low-pass", on_add_peak)
@@ -130,12 +130,12 @@ class EqualizerGrid extends Grid
 
 	func override on_draw(p: hui.Painter)
 		draw_curve_c(p, spectrum, false)
-	
+
 		# curve + area below
 		var curve: EqCurve
 		curve.set(c, sample_rate)
 		draw_curve_c(p, curve, true)
-		
+
 		# gain base-line
 		let y = y_axis.project(c.gain)
 		p.set_line_width(2)
@@ -145,21 +145,21 @@ class EqualizerGrid extends Grid
 		p.set_line_dash([8.0,5.0])
 		p.draw_line([0,y], [p.width,y])
 		p.set_line_dash([8.0,0.0])
-	
+
 		# points
 		for i=>pk in c.peaks
 			let pp = project2(pk.z(c.gain))
-			
+
 			p.set_line_width(2)
 			let col = point_color(i == selected[1], i == hover[1])
 			p.set_color(col.with_alpha(0.6))
 			p.draw_line([pp.x, 0], [pp.x, p.height])
-			
+
 			#p.set_font_size(12)
 			p.set_font("", 12, i == hover[1], false)
 			draw_boxed_str(p, [pp.x, 10], str(i+1), col_text, theme.text_soft3, Align.CENTER)
 			p.set_font("", 12, false, false)
-			
+
 			draw_point2(p, pk.z(c.gain), i == selected[1], i == hover[1])
 			if i == hover[1]
 				p.set_font_size(8)
@@ -172,7 +172,7 @@ class EqualizerGrid extends Grid
 			p.set_font_size(8)
 			p.set_color(col_hover)
 			p.draw_str([m.x - 20, y_axis.project(c.gain) - 20], "Gain {{c.gain|.1}} dB")
-			
+
 
 	# left button down -> select
 	func override on_left_button_down()
@@ -188,15 +188,15 @@ class EqualizerGrid extends Grid
 				c.peaks[hover.e1].q /= 1.04
 			cp.changed()
 			redraw()
-	
+
 	var right_click_mouse_pos: vec3
 
 	# right button down -> new point
 	func override on_right_button_down()
 		right_click_mouse_pos = get_mouse3(0)
-		
+
 		selected = hover
-		
+
 		var m = new hui.Menu(cp)
 		if selected.e0 == HoverType.PEAK or selected.e0 == HoverType.PEAK_LABEL
 			if c.peaks[selected.e1].enabled
@@ -212,7 +212,7 @@ class EqualizerGrid extends Grid
 			m.add("add High Shelf", "add-high-shelf")
 		m.popup(panel)
 		menu = give(m)
-	
+
 	# hui events
 	func mut on_add_peak()
 		let id = hui.get_event().id
@@ -231,7 +231,7 @@ class EqualizerGrid extends Grid
 		hover = selected
 		cp.changed()
 		redraw()
-	
+
 	func mut on_peak_toggle_enabled()
 		if selected.e1 >= 0
 			c.peaks[selected.e1].enabled = not c.peaks[selected.e1].enabled
@@ -244,7 +244,7 @@ class EqualizerGrid extends Grid
 			hover = (HoverType.NONE, -1)
 			selected = hover
 			redraw()
-	
+
 	func get_hover(m: vec2) -> (HoverType, int)
 		for i=>p in c.peaks
 			if mouse_over_point2(p.z(c.gain))
@@ -271,7 +271,7 @@ class EqualizerGrid extends Grid
 		else
 			hover = get_hover(m)
 		redraw()
-	
+
 	func override on_mouse_leave()
 		hover = (HoverType.NONE, -1)
 		redraw()
@@ -291,25 +291,26 @@ class EqualizerPanel extends ConfigPanel
 	var override c: Equalizer&
 	func override __init__(_eq: Module)
 		super.__init__(_eq)
-		add_grid("!expandy,expandx", 0, 0, "grid")
-		set_target("grid")
-		add_drawing_area("!grabfocus,expandx,expandy", 0, 0, "drawing")
-	
+		from_source("
+Panel ? ''
+	Grid grid '' expandx expandy
+		DrawingArea drawing '', grabfocus expandx expandy")
+
 		grid.init(self, "drawing")
 		grid.init2()
 		grid.x_axis.set(MIN_FREQ, MAX_FREQ, true, "Hz")
 		grid.y_axis.set(MIN_VOL, MAX_VOL, false, "db")
-		
+
 		grid.cp := &self
 		grid.c := &c.config
 		grid.sample_rate = c.session.sample_rate()
 		num_peaks = 0
-		
+
 		c.grid = &grid
-	
+
 	func override __delete__()
 		c.grid = nil
-		
+
 	func override update()
 		grid.redraw()
 

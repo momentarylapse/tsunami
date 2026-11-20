@@ -16,7 +16,7 @@ ChannelMapDialog::ChannelMapDialog(hui::Panel *parent, AudioChannelSelector *sel
 	set_options("", "headerbar,resizable");
 	set_title("Channel map");
 	add_grid("", 0, 0, "root");
-	embed(sel->create_panel(), "root", 0, 0);
+	embed("root", 0, 0, sel->create_panel());
 }
 
 }

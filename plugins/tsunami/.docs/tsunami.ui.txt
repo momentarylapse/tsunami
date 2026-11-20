@@ -1,0 +1,355 @@
+
+[tsunami.ui.AudioView]
+	@info = ""
+	cam = ""
+	sel = ""
+
+[tsunami.ui.AudioView.Layer]
+	@info = ""
+	area = ""
+	layer = ""
+
+[tsunami.ui.AudioView.Layer.__init__]
+	@info = ""
+
+[tsunami.ui.AudioView.ViewPort]
+	@info = ""
+	area = ""
+
+[tsunami.ui.AudioView.ViewPort.__init__]
+	@info = ""
+
+[tsunami.ui.AudioView.ViewPort.range]
+	@info = ""
+	@return = ""
+
+[tsunami.ui.AudioView.ViewPort.sample2screen]
+	@info = ""
+	@return = ""
+	s = ""
+
+[tsunami.ui.AudioView.ViewPort.sample2screen64]
+	@info = ""
+	@return = ""
+	s = ""
+
+[tsunami.ui.AudioView.ViewPort.screen2sample]
+	@info = ""
+	@return = ""
+	s = ""
+
+[tsunami.ui.AudioView.ViewPort.screen2sample64]
+	@info = ""
+	@return = ""
+	s = ""
+
+[tsunami.ui.AudioView.ViewPort.set_range]
+	@info = ""
+	r = ""
+
+[tsunami.ui.AudioView.__init__]
+	@info = ""
+
+[tsunami.ui.AudioView.cur_vlayer]
+	@info = ""
+	@return = ""
+
+[tsunami.ui.AudioView.cur_vtrack]
+	@info = ""
+	@return = ""
+
+[tsunami.ui.AudioView.optimize_view]
+	@info = ""
+
+[tsunami.ui.AudioView.unsubscribe]
+	@info = ""
+	handler = ""
+
+[tsunami.ui.AudioView.update_selection]
+	@info = ""
+
+[tsunami.ui.Clipboard]
+	@info = ""
+	temp = ""
+
+[tsunami.ui.Clipboard.has_data]
+	@info = ""
+	@return = ""
+
+[tsunami.ui.Clipboard.prepare_layer_map]
+	@info = ""
+	@return = ""
+	sources = ""
+	targets = ""
+	view = ""
+
+[tsunami.ui.ColorScheme]
+	@info = ""
+	background = ""
+	background_track = ""
+	background_track_selected = ""
+	blob_bg = ""
+	blob_bg_hidden = ""
+	blob_bg_selected = ""
+	grid = ""
+	hover = ""
+	pitch = ""
+	selection = ""
+	text = ""
+	text_soft1 = ""
+	text_soft2 = ""
+	text_soft3 = ""
+
+[tsunami.ui.ColorScheme.hoverify]
+	@info = ""
+	@return = ""
+	c = ""
+
+[tsunami.ui.ColorScheme.neon]
+	@info = ""
+	@return = ""
+	p = ""
+
+[tsunami.ui.ColorScheme.pitch_color]
+	@info = ""
+	@return = ""
+	p = ""
+
+[tsunami.ui.DeviceSelector]
+	@info = ""
+
+[tsunami.ui.DeviceSelector.__init__]
+	@info = ""
+	id = ""
+	on_update = ""
+	panel = ""
+	session = ""
+	type = ""
+
+[tsunami.ui.DeviceSelector.get]
+	@info = ""
+	@return = ""
+
+[tsunami.ui.DeviceSelector.set]
+	@info = ""
+	dev = ""
+
+[tsunami.ui.GridColors]
+	@info = ""
+	bg = ""
+	bg_sel = ""
+	fg = ""
+	fg_sel = ""
+
+[tsunami.ui.GridPainter]
+	@info = ""
+
+[tsunami.ui.GridPainter.__init__]
+	@info = ""
+	cam = ""
+	colors = ""
+	sel = ""
+	song = ""
+
+[tsunami.ui.GridPainter.draw_bar_numbers]
+	@info = ""
+	p = ""
+
+[tsunami.ui.GridPainter.draw_bars]
+	@info = ""
+	p = ""
+	partition = ""
+
+[tsunami.ui.GridPainter.draw_empty_background]
+	@info = ""
+	p = ""
+
+[tsunami.ui.GridPainter.draw_time]
+	@info = ""
+	p = ""
+
+[tsunami.ui.GridPainter.draw_time_numbers]
+	@info = ""
+	p = ""
+
+[tsunami.ui.GridPainter.set_context]
+	@info = ""
+	area = ""
+	col = ""
+
+[tsunami.ui.HoverData]
+	@info = ""
+
+[tsunami.ui.MidiMode]
+	@info = ""
+
+[tsunami.ui.MidiMode.all]
+	@info = ""
+	@return = ""
+	type = ""
+
+[tsunami.ui.MidiMode.from_int]
+	@info = ""
+	@return = ""
+	i = ""
+
+[tsunami.ui.MidiMode.parse]
+	@info = ""
+	@return = ""
+	label = ""
+	type = ""
+
+[tsunami.ui.MidiPainter]
+	@info = ""
+	cam = ""
+
+[tsunami.ui.MidiPainter.__init__]
+	@info = ""
+	cam = ""
+	colors = ""
+	hover = ""
+	sel = ""
+	song = ""
+
+[tsunami.ui.MidiPainter.draw]
+	@info = ""
+	midi = ""
+	p = ""
+
+[tsunami.ui.MidiPainter.draw_background]
+	@info = ""
+	c = ""
+
+[tsunami.ui.MidiPainter.set_context]
+	@info = ""
+	area = ""
+	i = ""
+	mode = ""
+	playable = ""
+
+[tsunami.ui.MultiLinePainter]
+	@info = ""
+
+[tsunami.ui.MultiLinePainter.__init__]
+	@info = ""
+	c = ""
+	song = ""
+
+[tsunami.ui.MultiLinePainter.draw_next_line]
+	@info = ""
+	@return = ""
+	offset = ""
+	p = ""
+	pos = ""
+
+[tsunami.ui.MultiLinePainter.get_line_dy]
+	@info = ""
+	@return = ""
+
+[tsunami.ui.MultiLinePainter.next_line_samples]
+	@info = ""
+	@return = ""
+	offset = ""
+
+[tsunami.ui.MultiLinePainter.set]
+	@info = ""
+	conf = ""
+
+[tsunami.ui.MultiLinePainter.set_context]
+	@info = ""
+	avg_samples_per_line = ""
+	conf = ""
+	page_width = ""
+
+[tsunami.ui.ProgressX]
+	@info = ""
+
+[tsunami.ui.ProgressX.__init__]
+	@info = ""
+	parent = ""
+	title = ""
+
+[tsunami.ui.ProgressX.cancel]
+	@info = ""
+
+[tsunami.ui.ProgressX.is_cancelled]
+	@info = ""
+	@return = ""
+
+[tsunami.ui.ProgressX.set]
+	@info = ""
+	msg = ""
+	progress = ""
+
+[tsunami.ui.SceneGraph]
+	@info = ""
+
+[tsunami.ui.SceneGraph.Node]
+	@info = ""
+	area = ""
+
+[tsunami.ui.SceneGraph.Node.__init__]
+	@info = ""
+
+[tsunami.ui.Slider]
+	@info = ""
+
+[tsunami.ui.Slider.__init__]
+	@info = ""
+	id_edit = ""
+	id_slider = ""
+	on_update = ""
+	panel = ""
+
+[tsunami.ui.Slider.enable]
+	@info = ""
+	enabled = ""
+
+[tsunami.ui.Slider.get]
+	@info = ""
+	@return = ""
+
+[tsunami.ui.Slider.set]
+	@info = ""
+	f = ""
+
+[tsunami.ui.Slider.set_range]
+	@info = ""
+	step = ""
+	v_max = ""
+	v_min = ""
+
+[tsunami.ui.Slider.set_scale]
+	@info = ""
+	factor = ""
+
+[tsunami.ui.Slider.set_slider_range]
+	@info = ""
+	v_max = ""
+	v_min = ""
+
+[tsunami.ui.ask_preset_name]
+	@info = ""
+	@return = ""
+	list = ""
+	save = ""
+	w = ""
+
+[tsunami.ui.ask_string]
+	@info = ""
+	@return = ""
+	options = ""
+	question = ""
+	w = ""
+
+[tsunami.ui.get_sample_preview]
+	@info = ""
+	@return = ""
+	s = ""
+	view = ""
+
+[tsunami.ui.get_style_colors]
+	@info = ""
+	@return = ""
+	id = ""
+	p = ""

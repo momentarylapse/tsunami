@@ -92,7 +92,7 @@ SideBar::~SideBar() {
 }
 
 void SideBar::add_console(SideBarConsole *c) {
-	embed(c, "console_grid", 0, consoles.num);
+	embed("console_grid", 0, consoles.num, c);
 	consoles.add(c);
 	c->hide();
 }

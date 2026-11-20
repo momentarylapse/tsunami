@@ -1,0 +1,144 @@
+
+[tsunami.streams.AudioInput]
+	@info = ""
+	name = ""
+	out_changed = ""
+	out_play_end_of_stream = ""
+	out_read_end_of_stream = ""
+	out_state_changed = ""
+	out_tick = ""
+	output = ""
+	port_out = ""
+	session = ""
+
+[tsunami.streams.AudioInput.__init__]
+	@info = ""
+	session = ""
+
+[tsunami.streams.AudioInput.is_capturing]
+	@info = ""
+	@return = ""
+
+[tsunami.streams.AudioInput.sample_rate]
+	@info = ""
+	@return = ""
+
+[tsunami.streams.AudioInput.samples_recorded]
+	@info = ""
+	@return = ""
+
+[tsunami.streams.AudioInput.start]
+	@info = ""
+	@return = ""
+
+[tsunami.streams.AudioInput.stop]
+	@info = ""
+
+[tsunami.streams.AudioOutput]
+	@info = ""
+	input = ""
+	name = ""
+	out_changed = ""
+	out_play_end_of_stream = ""
+	out_read_end_of_stream = ""
+	out_state_changed = ""
+	out_tick = ""
+	port_out = ""
+	session = ""
+
+[tsunami.streams.AudioOutput.__init__]
+	@info = ""
+	session = ""
+
+[tsunami.streams.AudioOutput.get_volume]
+	@info = ""
+	@return = ""
+
+[tsunami.streams.AudioOutput.is_playing]
+	@info = ""
+	@return = ""
+
+[tsunami.streams.AudioOutput.samples_played]
+	@info = ""
+	@return = ""
+
+[tsunami.streams.AudioOutput.set_volume]
+	@info = ""
+	volume = ""
+
+[tsunami.streams.AudioOutput.start]
+	@info = ""
+
+[tsunami.streams.AudioOutput.stop]
+	@info = ""
+
+[tsunami.streams.Device]
+	@info = ""
+	internal_name = ""
+	name = ""
+	type = ""
+
+[tsunami.streams.Device.Type]
+	@info = ""
+
+[tsunami.streams.Device.Type.all]
+	@info = ""
+	@return = ""
+	type = ""
+
+[tsunami.streams.Device.Type.from_int]
+	@info = ""
+	@return = ""
+	i = ""
+
+[tsunami.streams.Device.Type.parse]
+	@info = ""
+	@return = ""
+	label = ""
+	type = ""
+
+[tsunami.streams.Device.__init__]
+	@info = ""
+
+[tsunami.streams.Device.get_name]
+	@info = ""
+	@return = ""
+
+[tsunami.streams.MidiInput]
+	@info = ""
+	name = ""
+	out_changed = ""
+	out_play_end_of_stream = ""
+	out_read_end_of_stream = ""
+	out_state_changed = ""
+	out_tick = ""
+	output = ""
+	port_out = ""
+	session = ""
+
+[tsunami.streams.MidiInput.__init__]
+	@info = ""
+	session = ""
+
+[tsunami.streams.MidiInput.is_capturing]
+	@info = ""
+	@return = ""
+
+[tsunami.streams.MidiInput.sample_rate]
+	@info = ""
+	@return = ""
+
+[tsunami.streams.MidiInput.set_device]
+	@info = ""
+	device = ""
+
+[tsunami.streams.MidiInput.set_free_flow]
+	@info = ""
+	free_flow = ""
+
+[tsunami.streams.MidiInput.start]
+	@info = ""
+	@return = ""
+
+[tsunami.streams.MidiInput.stop]
+	@info = ""

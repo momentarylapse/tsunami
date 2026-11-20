@@ -369,7 +369,7 @@ class Circuit #as @noauto
 		else if t == EdgeType.DIODE
 			return new Diode(n)
 		else
-			raise(new Exception("unknown type: {{t}}"))
+			raise Error("unknown type: {{t}}")
 
 	func mut add_default(n: i32[], t: EdgeType) -> Edge&
 		edges.add(_create_default(n, t))

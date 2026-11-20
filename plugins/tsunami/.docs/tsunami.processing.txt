@@ -1,0 +1,26 @@
+
+[tsunami.processing.BufferPitchShift]
+	@info = ""
+
+[tsunami.processing.BufferPitchShift.Operator]
+	@info = ""
+
+[tsunami.processing.BufferPitchShift.Operator.__init__]
+	@info = ""
+
+[tsunami.processing.BufferPitchShift.Operator.process]
+	@info = ""
+	@return = ""
+	b = ""
+
+[tsunami.processing.BufferPitchShift.Operator.reset]
+	@info = ""
+	length_factor = ""
+	mode = ""
+	pitch_factor = ""
+
+[tsunami.processing.interpolate_buffer]
+	@info = ""
+	_out = ""
+	in = ""
+	method = ""

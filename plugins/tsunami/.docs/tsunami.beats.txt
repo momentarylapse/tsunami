@@ -1,0 +1,105 @@
+
+[tsunami.beats.Bar]
+	@info = ""
+	beats = ""
+	divisor = ""
+	index = ""
+	index_text = ""
+	length = ""
+	offset = ""
+	total_sub_beats = ""
+
+[tsunami.beats.Bar.EditMode]
+	@info = ""
+
+[tsunami.beats.Bar.EditMode.all]
+	@info = ""
+	@return = ""
+	type = ""
+
+[tsunami.beats.Bar.EditMode.from_int]
+	@info = ""
+	@return = ""
+	i = ""
+
+[tsunami.beats.Bar.EditMode.parse]
+	@info = ""
+	@return = ""
+	label = ""
+	type = ""
+
+[tsunami.beats.Bar.__init__]
+	@info = ""
+	beats = ""
+	length = ""
+	sub_beats = ""
+
+[tsunami.beats.Bar.bpm]
+	@info = ""
+	@return = ""
+	sample_rate = ""
+
+[tsunami.beats.Bar.range]
+	@info = ""
+	@return = ""
+
+[tsunami.beats.BarCollection]
+	@info = ""
+	num = ""
+
+[tsunami.beats.BarCollection.__init__]
+	@info = ""
+
+[tsunami.beats.BarCollection.get_bars]
+	@info = ""
+	@return = ""
+	r = ""
+
+[tsunami.beats.BarCollection.get_beats]
+	@info = ""
+	@return = ""
+	include_hidden = ""
+	r = ""
+	sub_beat_partition = ""
+
+[tsunami.beats.BarCollection.get_next_beat]
+	@info = ""
+	@return = ""
+	pos = ""
+
+[tsunami.beats.BarCollection.get_prev_beat]
+	@info = ""
+	@return = ""
+	pos = ""
+
+[tsunami.beats.Beat]
+	@info = ""
+	bar_index = ""
+	bar_no = ""
+	beat_no = ""
+	level = ""
+	offset = ""
+
+[tsunami.beats.Beat.__init__]
+	@info = ""
+	_level = ""
+	_offset = ""
+
+[tsunami.beats.Beat.create_keep_alive]
+	@info = ""
+	@return = ""
+	chunk_size = ""
+	length = ""
+	offset = ""
+
+[tsunami.beats.Beat.keep_alive_fraction]
+	@info = ""
+	@return = ""
+
+[tsunami.beats.Beat.keep_alive_length]
+	@info = ""
+	@return = ""
+
+[tsunami.beats.Beat.keep_alive_offset]
+	@info = ""
+	@return = ""

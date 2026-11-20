@@ -24,7 +24,7 @@ class SampleRenderer extends PitchRenderer
 	var offset: int
 	var start_loop, end_loop: int
 	var allow_loop: bool
-	
+
 	var override synth: SampleSynthesizer&
 	func override on_config()
 		synth.render_by_ref = false
@@ -53,7 +53,7 @@ class SampleRenderer extends PitchRenderer
 #						print("   {{allow_loop}}   {{start_loop}}:{{end_loop}}")
 #						print("   {{z.attack}}  {{z.sustain}}  {{z.release}}")
 						break
-				
+
 	func override on_start(volume: float)
 		env.start(volume)
 		offset = 0
@@ -68,7 +68,7 @@ class SampleRenderer extends PitchRenderer
 			let avail = end_loop - offset
 			let chunk = min(avail, todo)
 			buf[done:].set(data[offset:end_loop], 0, 1)
-			
+
 			done += chunk
 			todo -= chunk
 			offset += chunk
@@ -81,15 +81,15 @@ class SampleRenderer extends PitchRenderer
 				offset = start_loop
 		buf *= env.read(len(buf))
 		return not env.just_killed
-			
-	
-	
+
+
+
 class SampleSynthesizer extends Synthesizer
 	var config: SampleConfig
-	
+
 	func override create_pitch_renderer(pitch: int) -> xfer[PitchRenderer]
 		return new SampleRenderer(self, pitch)
-	
+
 	func override create_panel() -> xfer[ConfigPanel]
 		return new SamplePanel(self)
 
@@ -98,7 +98,7 @@ class SamplePanel extends ConfigPanel
 	var override c: SampleSynthesizer&
 	func override __init__(_s: Module)
 		sc := &c.config
-		add_list_view("!expandx\\Note range\\Sample", 0, 0, "list")
+		add_control("ListView", "!expandx\\Note range\\Sample", 0, 0, "list")
 		#event("list", on_select)
 
 	func override update()

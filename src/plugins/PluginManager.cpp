@@ -36,8 +36,7 @@ PluginManager::PluginManager() {
 	presets = new PresetManager;
 
 	kaba::init();
-	kaba::config.show_compiler_stats = false;
-	kaba::config.compile_silently = true;
+	kaba::config.show_filenames = true;
 
 	find_plugins();
 
@@ -61,7 +60,7 @@ void PluginManager::link_app_data() {
 	kaba::config.directory = Path::EMPTY;
 
 	auto ctx = reinterpret_cast<kaba::Context*>(kaba::default_context);
-	ctx->register_package_init("hui", this->plugin_dir_static() | "hui", &export_package_hui);
+	ctx->register_package_init("hui", this->plugin_dir_static() | "hui@gtk", &export_package_hui);
 	ctx->register_package_init("fft", this->plugin_dir_static() | "fft", &export_package_fft);
 	ctx->register_package_init("obs", this->plugin_dir_static() | "obs", &export_package_obs);
 	ctx->register_package_init("tsunami", this->plugin_dir_static() | "tsunami", &PluginManager::export_kaba_package_tsunami);

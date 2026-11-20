@@ -59,7 +59,7 @@ void ConfigPanelSocket::integrate(hui::Panel *_panel) {
 	ConfigPanel::_hidden_parent_ = nullptr;
 
 	if (config_panel) {
-		panel->embed(config_panel.get(), "content", 0, 0);
+		panel->embed("content", 0, 0, config_panel.get());
 		config_panel->update();
 	} else {
 		panel->set_target("content");

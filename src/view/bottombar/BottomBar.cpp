@@ -93,7 +93,7 @@ void BottomBar::_hide() {
 }
 
 void BottomBar::add_console(BottomBar::Console *c, const string &list_name) {
-	embed(c, "console_grid", 0, consoles.num);
+	embed("console_grid", 0, consoles.num, c);
 	consoles.add(c);
 	add_string("choose", list_name + c->title);
 	c->hide();

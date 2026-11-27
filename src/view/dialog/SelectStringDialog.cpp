@@ -25,8 +25,8 @@ SelectStringDialog::SelectStringDialog(hui::Window *parent, const Array<int> &st
 }
 
 void SelectStringDialog::on_string() {
-	if (hui::get_event()->id.head(7) == "string-")
-		result = hui::get_event()->id.sub_ref(7)._int();
+	if (get_event()->id.head(7) == "string-")
+		result = get_event()->id.sub_ref(7)._int();
 	request_destroy();
 }
 

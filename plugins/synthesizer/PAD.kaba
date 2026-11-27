@@ -17,7 +17,7 @@ class PADConfig extends Module.Config
 		bw = 0.5
 		bwscale = 0.7
 		detune = 0.03
-	
+
 	func fill_curve(out c: vec2[], n0: int)
 		c.clear()
 		var n: float = n0 + 1
@@ -38,17 +38,17 @@ class PADRenderer extends PitchRenderer
 	var prebuf: float[]
 	var env: EnvelopeADSR
 	var override synth: PADSynthesizer&
-		
+
 	func mut create()
 		var freq = pitch_to_freq(pitch)
-	
+
 		var c: Complex[]
 		var amp: float[]
 		c.resize(N / 2 + 1)
 		amp.resize(N / 2 + 1)
-		
+
 		var sample_rate: float = synth.sample_rate
-	
+
 		for n0=>a in synth.config.A
 			var n = n0 + 1
 			var nn: float = n + synth.config.detune * n0 * n0
@@ -57,19 +57,19 @@ class PADRenderer extends PitchRenderer
 			var fi = freq * n / sample_rate
 			for i in 0:len(amp)
 				amp[i] += gauss((float(i) / N) - fi, bwi) * a
-		
+
 		for i in 0:len(c)
 			var phi = rand(2 * pi)
 			c[i] = Complex(cos(phi), sin(phi)) * amp[i]
-		
+
 		prebuf.resize(N)
 		fft.c2r_inv(c, prebuf)
-	
+
 		var m: float = 0
 		for b in prebuf
 			m = max(b, m)
 		prebuf /= (m * 1.2)
-	
+
 	func override on_config()
 		env.set(0.02, 0.02, 0.7, 0.5, synth.sample_rate)
 		create()
@@ -82,7 +82,7 @@ class PADRenderer extends PitchRenderer
 	func override render(out buf: AudioBuffer) -> bool
 		for i in 0:len(buf)
 			var d = prebuf[pos]
-				
+
 			buf.c[0][i] += d
 			pos ++
 			if pos >= N
@@ -90,11 +90,11 @@ class PADRenderer extends PitchRenderer
 		buf.c[0] *= env.read(len(buf))
 		buf.auto_generate_channels()
 		return !env.just_killed
-	
+
 
 class PADSynthesizer extends Synthesizer
 	var config: PADConfig
-	
+
 	func override create_panel() -> xfer[ConfigPanel]
 		return new PADPanel(self)
 
@@ -109,17 +109,17 @@ class PADGrid extends Grid
 
 	func override on_draw(c: hui.Painter)
 		pc.A.resize(8)
-	
+
 		# curve + area below
 		var curve: vec2[]
 		for i=>a in pc.A
 			pc.fill_curve(curve, i)
 			draw_curve_b(c, curve, false, Color.RED)
-	
+
 		# points
 		for i=>a in pc.A
 			draw_point2(c, vec2(i+1, a), i == selected, i == hover)
-			
+
 	# left button down -> select
 	func override on_left_button_down()
 		selected = hover
@@ -127,7 +127,7 @@ class PADGrid extends Grid
 
 	func override on_mouse_move()
 		# move
-		if hui.get_event().button_l and (selected >= 0)
+		if panel.get_event().left_button and (selected >= 0)
 			pc.A[selected] = clamp(get_mouse2().y, 0, 1)
 			p.changed()
 		else
@@ -161,20 +161,20 @@ Grid ? ''
 		event("bw", on_change)
 		event("bwscale", on_change)
 		event("detune", on_change)
-		
+
 		grid.pc := pc
 		grid.p := &self
 		grid.init(self, "drawing")
 		grid.x_axis.set(0.5, 8.5, false, "")
 		grid.y_axis.set(0, 1.05, false, "")
-		
+
 	func mut on_change()
 		pc.bw = get_float("bw")
 		pc.bwscale = get_float("bwscale")
 		pc.detune = get_float("detune")
 		grid.redraw()
 		changed()
-	
+
 	func override update()
 		set_float("bw", pc.bw)
 		set_float("bwscale", pc.bwscale)

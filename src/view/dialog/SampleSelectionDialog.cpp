@@ -73,7 +73,7 @@ void SampleSelectionDialog::on_select() {
 }
 
 void SampleSelectionDialog::on_right_click() {
-	int n = hui::get_event()->row;
+	int n = get_event()->row;
 	menu_samples->enable("sample-preview", n >= 1);
 	menu_samples->open_popup(this);
 }
@@ -102,7 +102,7 @@ void SampleSelectionDialog::on_import() {
 }
 
 void SampleSelectionDialog::on_preview() {
-	int n = hui::get_event()->row;
+	int n = get_event()->row;
 	if (n >= 1)
 		SamplePreviewPlayer::play(this, session, song->samples[n - 1].get());
 }

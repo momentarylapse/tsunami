@@ -66,7 +66,7 @@ void _dummy() {}
 
 
 void export_package_hui(kaba::IExporter* e) {
-	e->package_info("hui", "10");
+	e->package_info("hui", "11");
 
 	e->declare_class_size("Menu", sizeof(hui::Menu));
 	e->link_class_func("Menu.__init__", &hui::Menu::__init__);
@@ -131,6 +131,7 @@ void export_package_hui(kaba::IExporter* e) {
 	e->link_class_func("Panel.event_x", &KabaPanelWrapper::_kaba_event_x);
 	e->link_class_func("Panel.event_x", &KabaPanelWrapper::_kaba_event_x);
 	e->link_class_func("Panel.remove_event_handler", &hui::Panel::remove_event_handler);
+	e->link_class_func("Panel.get_event", &hui::Panel::get_event);
 
 
 	hui::Window win;
@@ -192,7 +193,6 @@ void export_package_hui(kaba::IExporter* e) {
 	e->link_func("fly_and_wait", &hui::fly_and_wait);
 	/*e->link_func("HuiAddKeyCode", &hui::AddKeyCode);
 	e->link_func("HuiAddCommand", &hui::AddCommand);*/
-	e->link_func("get_event", &hui::get_event);
 	e->link_func("do_single_main_loop", &hui::Application::do_single_main_loop);
 	e->link_func("file_dialog_open", &hui::file_dialog_open);
 	e->link_func("file_dialog_save", &hui::file_dialog_save);
@@ -214,15 +214,16 @@ void export_package_hui(kaba::IExporter* e) {
 	e->declare_class_size("Event", sizeof(hui::Event));
 	e->declare_class_element("Event.id", &hui::Event::id);
 	e->declare_class_element("Event.message", &hui::Event::message);
-	e->declare_class_element("Event.mouse", &hui::Event::m);
+	e->declare_class_element("Event.mouse_position", &hui::Event::m);
+	e->declare_class_element("Event.mouse_difference", &hui::Event::d);
 	e->declare_class_element("Event.pressure", &hui::Event::pressure);
 	e->declare_class_element("Event.scroll", &hui::Event::scroll);
-	e->declare_class_element("Event.key", &hui::Event::key_code);
+	e->declare_class_element("Event.key_code", &hui::Event::key_code);
 	e->declare_class_element("Event.width", &hui::Event::width);
 	e->declare_class_element("Event.height", &hui::Event::height);
-	e->declare_class_element("Event.button_l", &hui::Event::lbut);
-	e->declare_class_element("Event.button_m", &hui::Event::mbut);
-	e->declare_class_element("Event.button_r", &hui::Event::rbut);
+	e->declare_class_element("Event.left_button", &hui::Event::lbut);
+	e->declare_class_element("Event.middle_button", &hui::Event::mbut);
+	e->declare_class_element("Event.right_button", &hui::Event::rbut);
 	e->declare_class_element("Event.row", &hui::Event::row);
 	e->declare_class_element("Event.column", &hui::Event::column);
 

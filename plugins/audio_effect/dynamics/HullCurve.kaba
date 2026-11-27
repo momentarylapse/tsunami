@@ -31,10 +31,10 @@ class HullCurve extends AudioEffect
 	var config: Config
 
 	func hull(out b: float[])
-	
+
 		var fi: FloatInterpolator
 		config.fill_inter(fi)
-	
+
 		# hull curve
 		for i in 1:len(b)
 			var param = float(i) / len(b)
@@ -54,12 +54,12 @@ class HullGrid extends Grid
 	var hover, selected: int
 
 	func override on_draw(c: hui.Painter)
-	
+
 		# curve + area below
 		var fi: FloatInterpolator
 		config.fill_inter(fi)
 		draw_curve(c, fi, true)
-	
+
 		# points
 		for i in 0:len(config.curve)
 			draw_point2(c, config.curve[i], i == selected, i == hover)
@@ -71,7 +71,7 @@ class HullGrid extends Grid
 
 	# [Delete] -> remove point
 	func override on_key_down()
-		if hui.get_event().key == hui.KEY_DELETE
+		if panel.get_event().key_code == hui.KEY_DELETE
 			if selected > 0 and selected < len(config.curve)-1
 				config.curve.remove(selected)
 				cp.changed()
@@ -93,7 +93,7 @@ class HullGrid extends Grid
 
 	func override on_mouse_move()
 		# move
-		if hui.get_event().button_l and (selected >= 0)
+		if panel.get_event().left_button and (selected >= 0)
 			config.curve[selected] = get_mouse2()
 			var xmin: float = 0
 			var xmax: float = 1
@@ -127,17 +127,17 @@ Grid ? '' vertical
 	Grid ? '' noexpandy
 		ComboBox type 'linear\\log'
 		CheckBox preview 'show buffer'")
-	
+
 		#EventMX("drawing", "hui:draw", self, &OnDraw)
-	
+
 		grid.config := &c.config
 		grid.cp := &self
 		grid.init(self, "drawing")
 		grid.x_axis.set(0, 1, false, "")
 		grid.y_axis.set(MIN_VOL, MAX_VOL, false, "db")
-	
+
 		grid.redraw()
-	
+
 	func override update()
 		redraw("drawing")
 

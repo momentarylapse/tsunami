@@ -15,11 +15,11 @@ struct Cable
 class Config extends Module.Config
 	var nodes: Node[]
 	var cables: Cable[]
-	
+
 	func override reset()
 		nodes = []
 		cables = []
-		
+
 		nodes = [([2,2], 64, 1, true), ([5,2], 65, 1, false), ([4,4], 67, 1, false)]
 		cables = [[0,1,1], [1,2,1], [2,0,1]]
 
@@ -42,29 +42,29 @@ class GraphSequencerSource extends MidiSource
 	var config: Config
 	var active = false
 	var signals: Signal[]
-	
+
 	func override __init__()
 		super.__init__()
 		in_beats._init_beats(&self, "in")
-	
+
 	func override on_config()
 		#subbeat_length = DEFAULT_SAMPLE_RATE * 60 / config.bpm / config.subbeats
 
 	func override reset_state()
 		active = false
 		signals = []
-		
+
 	func mut activate(node_index: i32, out buf: MidiEventBuffer)
 		buf.add(MidiEvent(0, config.nodes[node_index].pitch, config.nodes[node_index].volume))
 		buf.add(MidiEvent(500, config.nodes[node_index].pitch, 0.0))
 		for i=>c in config.cables
 			if c.source == node_index
 				signals.add([i, 0.0])
-	
-	
+
+
 	func cable_length(c: Cable) -> f32
 		return len(config.nodes[c.target].pos - config.nodes[c.source].pos) / c.speed
-	
+
 	func mut iterate(dt: f32, out buf: MidiEventBuffer)
 		var aa: i32[]
 		for mut s in signals
@@ -75,21 +75,21 @@ class GraphSequencerSource extends MidiSource
 			activate(a, buf)
 		signals = signals |> filter(s => s.offset < 1.0)
 		# TODO loop
-		
+
 	func override read(out midi: MidiEventBuffer) -> i32
 		var beats: Beat[]
 		for mut s in in_beats.source
 			let rr = s.read_beats(beats, midi.samples)
-		
+
 		var buf: MidiEventBuffer
-		
+
 		# initial seeds
 		if not active
 			active = true
 			for i=>n in config.nodes
 				if n.source
 					activate(i, buf)
-		
+
 		for b in beats
 			if b.level in [0,1]
 				#let r = b.range and Range(0, midi.samples)
@@ -98,13 +98,13 @@ class GraphSequencerSource extends MidiSource
 				pass
 			else if b.level < 0
 				iterate(midi.samples / f32(b.keep_alive_length()), buf)
-				
+
 		for e in buf
 			if e.pos >= 0 and e.pos < midi.samples
 				midi.add(e)
-			
+
 		return midi.samples
-	
+
 	func override create_panel() -> xfer[ConfigPanel]
 		return new GraphSequencerPanel(self)
 
@@ -114,19 +114,19 @@ class GraphSequencerPanel extends ConfigPanel
 	var width = 0
 	var height = 0
 	var id_runner = -1
-	
+
 	var scale = 40.0
-	
+
 	struct Hover
 		enum Type
 			NODE
 			CABLE
 		type: Type
 		index: i32
-		
+
 	var hover: Hover?
 	var selected: Hover?
-	
+
 	enum Mode
 		NONE
 		MOVE
@@ -135,18 +135,18 @@ class GraphSequencerPanel extends ConfigPanel
 		PITCH
 	var mode = GraphSequencerPanel.Mode.NONE
 	var moving = false
-	
+
 	func selfref node(_h: Hover?) -> Node*
 		for h in _h
 			if h.type == Hover.Type.NODE
 				return &c.config.nodes[h.index]
 		return nil
-	
+
 	func override __init__(_h: Module)
 		from_source("
 Grid ? '' vertical
 	DrawingArea drawing '' grabfocus expandx expandy")
-	
+
 		event_x("drawing", "hui:draw", on_draw)
 		event_x("drawing", "hui:left-button-down", on_left_button_down)
 		event_x("drawing", "hui:left-button-up", on_left_button_up)
@@ -154,24 +154,24 @@ Grid ? '' vertical
 		event_x("drawing", "hui:mouse-move", on_mouse_move)
 		event_x("drawing", "hui:mouse-leave", on_mouse_leave)
 		event_x("drawing", "hui:key-down", on_key_down)
-		
+
 		id_runner = hui.run_repeated(0.02, trigger_redraw)
-	
+
 	func override __delete__()
 		hui.cancel_runner(id_runner)
-	
+
 	func project(p: vec2) -> vec2
 		return p * scale
-	
+
 	func unproject(p: vec2) -> vec2
 		return p / scale
-	
+
 	func get_hover(m: vec2) -> Hover?
 		for i=>n in c.config.nodes
 			if len(m - project(n.pos)) < 15
 				return [Hover.Type.NODE, i]
 		return nil
-	
+
 	func mut on_left_button_down()
 		if mode == Mode.ADD
 			for h in hover
@@ -179,12 +179,12 @@ Grid ? '' vertical
 			else
 				for s in selected
 					if s.type == Hover.Type.NODE
-						let m = unproject(hui.get_event().mouse)
+						let m = unproject(get_event().mouse_position)
 						c.config.nodes.add([m, 64, 1.0, false])
 						c.config.cables.add([s.index, len(c.config.nodes) - 1, 1])
-					
+
 				else
-					let m = unproject(hui.get_event().mouse)
+					let m = unproject(get_event().mouse_position)
 					c.config.nodes.add([m, 64, 1.0, false])
 		else if mode == Mode.LINK
 			for h in hover
@@ -202,27 +202,27 @@ Grid ? '' vertical
 				if h.type == Hover.Type.NODE
 					moving = true
 		redraw("drawing")
-	
+
 	func mut on_left_button_up()
 		moving = false
 		redraw("drawing")
-	
+
 	func mut on_right_button_down()
 		redraw("drawing")
 
 	func mut on_mouse_move()
 		if moving
 			for mut n in node(selected)
-				n.pos = unproject(hui.get_event().mouse)
+				n.pos = unproject(get_event().mouse_position)
 		else
-			hover = get_hover(hui.get_event().mouse)
+			hover = get_hover(get_event().mouse_position)
 		redraw("drawing")
 
 	func mut on_mouse_leave()
 		redraw("drawing")
 
 	func mut on_key_down()
-		let k = hui.get_event().key
+		let k = get_event().key_code
 		if k in [hui.KEY_BACKSPACE, hui.KEY_DELETE]
 			for s in selected
 				if s.type == Hover.Type.NODE
@@ -237,7 +237,7 @@ Grid ? '' vertical
 			mode = Mode.PITCH
 		if k == hui.KEY_ESCAPE
 			mode = Mode.NONE
-			
+
 		if mode == Mode.PITCH
 			if k >= hui.KEY_0 and k <= hui.KEY_9
 				for mut n in node(selected)
@@ -246,16 +246,16 @@ Grid ? '' vertical
 					else
 						n.pitch = n.pitch * 10 + k - hui.KEY_0
 		redraw("drawing")
-	
+
 	func mut on_draw(p: hui.Painter)
 		width = p.width
 		height = p.height
-		
+
 		p.set_color(theme.background)
 		p.draw_rect([0,width, 0,height])
-		
+
 		let R = 0.25 * scale
-		
+
 		for i=>n in c.config.nodes
 			var col = theme.text_soft2
 			if &n == node(selected)
@@ -277,7 +277,7 @@ Grid ? '' vertical
 			let p1 = c.config.nodes[c.config.cables[s.cable].source].pos
 			let p2 = c.config.nodes[c.config.cables[s.cable].target].pos
 			p.draw_circle(project(p1 + (p2 - p1) * s.offset), 4)
-		
+
 		if mode == Mode.ADD
 			p.set_color(theme.text_soft1)
 			p.draw_str([2,2], "+")
@@ -287,8 +287,8 @@ Grid ? '' vertical
 		if mode == Mode.PITCH
 			p.set_color(theme.text_soft1)
 			p.draw_str([2,2], "P")
-			
-	
+
+
 	func mut trigger_redraw()
 		redraw("drawing")
 

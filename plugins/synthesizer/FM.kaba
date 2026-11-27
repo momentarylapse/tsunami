@@ -71,20 +71,20 @@ class FMPanel extends ConfigPanel
 	chosen: int
 	menu_top: owned![hui.Menu]
 	menu_osci: owned![hui.Menu]
-	
+
 	width, height: float
 	p_osci: vec2[NUM_OSCILLATORS]
 	p_out: vec2
-	
+
 	moving, hover: int
-	
+
 	func mut add_top(label: string, id: string)
 		event("top-{{id}}", on_topology)
 		menu_top.add(label, "top-{{id}}")
-	
+
 	func override __init__(_s: Module)
 		fc := &c.config
-		
+
 		from_source("
 Grid ? ''
 	DrawingArea area '' expandx expandy
@@ -95,7 +95,7 @@ Grid ? ''
 		---|
 		Label ? 'Amplitude' right disabled
 		SpinButton amplitude '' range=0:100:0.001")
-		
+
 		event_x("area", "hui:draw", on_draw)
 		event_x("area", "hui:left-button-down", on_left_button_down)
 		event_x("area", "hui:left-button-up", on_left_button_up)
@@ -105,7 +105,7 @@ Grid ? ''
 		event("amplitude", on_spin_button)
 		chosen = 0
 		hover = -1
-		
+
 		menu_top = new hui.Menu(&self)
 		menu_top.add("Topology", "label-top")
 		menu_top.enable("label-top", false)
@@ -131,7 +131,7 @@ Grid ? ''
 		event("type-sine", on_type_sine)
 		event("type-square", on_type_square)
 		event("type-saw", on_type_saw)
-	
+
 	func mut update_osci_pos()
 		# initial
 		p_out = vec2(40, 60)
@@ -172,7 +172,7 @@ Grid ? ''
 			p_osci[i] += f[i]
 	func linked(i: int, j: int) -> bool
 		return fc.osc[i].target[j] or fc.osc[j].target[i]
-	
+
 	func osci_pos(index: int) -> vec2
 		if index < 0
 			return p_out
@@ -195,7 +195,7 @@ Grid ? ''
 				p.draw_line([z.x + t0*dx, z.y - v0*amp], [z.x + t*dx, z.y - v*amp])
 			t0 = t
 			v0 = v
-	
+
 	func draw_osci(p: hui.Painter, index: int)
 		let z = osci_pos(index)
 		var bg = theme.blob_bg
@@ -207,7 +207,7 @@ Grid ? ''
 			bg = theme.hoverify(bg)
 		p.set_color(bg)
 		p.draw_circle([z.x, z.y], 15)
-	
+
 		let o = fc.osc[index]
 		p.set_color(col)
 		draw_type(p, z - vec2(0,2), o.type, 9, 5.5)
@@ -215,7 +215,7 @@ Grid ? ''
 		p.set_font_size(7)
 		#p.set_color(theme.text_soft1)
 		p.draw_str([z.x-4, z.y+6], "x{{f}}")
-	
+
 	func draw_link(p: hui.Painter, a: int, b: int)
 		p.set_color(theme.text_soft1)
 		let z1 = osci_pos(a)
@@ -227,7 +227,7 @@ Grid ? ''
 		let m = spline_pos(p0, v, p1, v, 0.5)
 		let dm = - spline_vel(p0, v, p1, v, 0.5).normalized()
 		draw_arrow_head(p, m + dm * 8, dm * 16)
-	
+
 	func t2x(t: float) -> float
 		return width*0.7 * sqrt(t)
 	func v2y(v: float) -> float
@@ -263,7 +263,7 @@ Grid ? ''
 		cc.add([t2x(t0), v2y(0)])
 		p.set_color(col.with_alpha(0.3))
 		p.draw_polygon(cc)
-	
+
 	func draw_grabber(p: hui.Painter, t0: float, v0: float, t1: float, v1: float, col: Color, hover: bool)
 		var col2 = col
 		p.set_line_width(2.0)
@@ -273,7 +273,7 @@ Grid ? ''
 		p.set_color(col2)
 		p.draw_line([t2x(t0), v2y(v0)], [t2x(t1), v2y(v1)])
 		p.set_line_width(1)
-	
+
 	func draw_envelope(p: hui.Painter, o: OscillatorConfig)
 		let t0 = 0.0
 		let t1 = t0 + o.attack
@@ -282,8 +282,8 @@ Grid ? ''
 		draw_curve_lin(p, t0, o.initial, t1, o.peak, theme.neon(0))
 		draw_curve_lin(p, t1, o.peak, t2, o.sustain, theme.neon(1))
 		draw_curve_exp(p, t2, o.sustain, t3, 0.01, theme.neon(3))
-		
-		
+
+
 		draw_grabber(p, t1, 0, t1, 1, theme.neon(0), hover == -10)
 		draw_grabber(p, t2, 0, t2, 1, theme.neon(1), hover == -11)
 		draw_grabber(p, t3, 0, t3, 1, theme.neon(3), hover == -12)
@@ -298,20 +298,20 @@ Grid ? ''
 			p.draw_str([width - 100, height - 20], "release {{o.release * 1000|.0}} ms")
 		else if hover == -13
 			p.draw_str([width - 100, height - 20], "sustain {{o.sustain * 100|.0}} %")
-		
+
 	func mut on_draw(p: hui.Painter)
 		width = p.width
 		height = p.height
 		p.set_color(theme.background)
 		p.draw_rect([0,width, 0,height])
-		
+
 		p.set_roundness(5)
 		p.set_color(theme.blob_bg_hidden)
 		p.draw_rect([0, p_out.x+15, p_out.y-20, p_out.y+20])
 		p.set_roundness(0)
 		p.set_color(theme.text_soft1)
 		p.draw_str([p_out.x-32, p_out.y-10], "out")
-		
+
 		for j in 0:NUM_OSCILLATORS
 			draw_osci(p, j)
 		for j=>o in fc.osc
@@ -320,29 +320,28 @@ Grid ? ''
 					draw_link(p, j, k)
 			if o.target_out
 				draw_link(p, j, -1)
-		
+
 		draw_envelope(p, fc.osc[chosen])
-	
+
 	func get_hover() -> int
-		let e = hui.get_event()
-		let mx = e.mouse.x
-		let my = e.mouse.y
+		let e = get_event()
+		let m = e.mouse_position
 		for i in 0:NUM_OSCILLATORS
 			var z = osci_pos(i)
-			if abs(mx - z.x) + abs(my - z.y) < 20
+			if abs(m.x - z.x) + abs(m.y - z.y) < 20
 				return i
-		if my > v2y(1.1) and chosen >= 0
+		if m.y > v2y(1.1) and chosen >= 0
 			var o = &fc.osc[chosen]
-			if abs(mx - t2x(o.attack)) < 10
+			if abs(m.x - t2x(o.attack)) < 10
 				return -10
-			if abs(mx - t2x(o.attack + o.decay)) < 10
+			if abs(m.x - t2x(o.attack + o.decay)) < 10
 				return -11
-			if abs(mx - t2x(o.attack + o.decay + o.release)) < 10
+			if abs(m.x - t2x(o.attack + o.decay + o.release)) < 10
 				return -12
-			if mx > t2x(o.attack) and mx < t2x(o.attack + o.decay + o.release) and abs(my - v2y(o.sustain)) < 10
+			if m.x > t2x(o.attack) and m.x < t2x(o.attack + o.decay + o.release) and abs(m.y - v2y(o.sustain)) < 10
 				return -13
 		return -1
-	
+
 	func mut on_left_button_down()
 		hover = get_hover()
 		moving = -1
@@ -353,26 +352,25 @@ Grid ? ''
 	func mut on_left_button_up()
 		moving = -1
 	func mut on_mouse_move()
-		let e = hui.get_event()
-		let mx = e.mouse.x
-		let my = e.mouse.y
+		let e = get_event()
+		let m = e.mouse_position
 		if moving < -5 and chosen >= 0
 			var o = &fc.osc[chosen]
 			if moving == -10
-				o.attack = clamp(x2t(mx), 0.0002, 2)
+				o.attack = clamp(x2t(m.x), 0.0002, 2)
 			if moving == -11
-				o.decay = clamp(x2t(mx) - o.attack, 0.001, 2)
+				o.decay = clamp(x2t(m.x) - o.attack, 0.001, 2)
 			if moving == -12
-				o.release = clamp(x2t(mx) - o.attack - o.decay, 0.001, 2)
+				o.release = clamp(x2t(m.x) - o.attack - o.decay, 0.001, 2)
 			if moving == -13
-				o.sustain = clamp(y2v(my), 0.001, 1.0)
+				o.sustain = clamp(y2v(m.y), 0.001, 1.0)
 			update()
 			changed()
 		else
 			hover = get_hover()
 		redraw("area")
-				
-		
+
+
 	func mut on_right_button_down()
 		hover = get_hover()
 		if hover >= 0
@@ -380,14 +378,14 @@ Grid ? ''
 			menu_osci.popup(&self)
 		else
 			menu_top.popup(&self)
-	
+
 	func mut set_chosen(i: int)
 		chosen = i
 		redraw("area")
 		update()
-	
+
 	func mut on_topology()
-		let code = hui.get_event().id[4:]
+		let code = get_event().id[4:]
 		fc.clear_links()
 		for i in 0:len(code)
 			if code[i] == 'x'
@@ -398,17 +396,17 @@ Grid ? ''
 		update_osci_pos()
 		redraw("area")
 		changed()
-	
+
 	func mut on_type_sine()
 		fc.osc[chosen].type = OsciType.SINE
 		redraw("area")
 		changed()
-	
+
 	func mut on_type_square()
 		fc.osc[chosen].type = OsciType.SQUARE
 		redraw("area")
 		changed()
-		
+
 	func mut on_type_saw()
 		fc.osc[chosen].type = OsciType.SAW
 		redraw("area")
@@ -421,7 +419,7 @@ Grid ? ''
 		o.factor = get_float("factor")
 		o.amplitude = get_float("amplitude")
 		changed()
-	
+
 	func override update()
 		if chosen >= 0
 			var o = &fc.osc[chosen]
@@ -479,7 +477,7 @@ class FMRenderer extends PitchRenderer
 					num_osc_active --
 					if num_osc_active == 0
 						return false
-					
+
 				o.phi += delta_phi * (1 + o.input) * o.conf.factor
 				if o.conf.type == OsciType.SINE
 					o.output = sin(o.phi) * o.volume
@@ -493,7 +491,7 @@ class FMRenderer extends PitchRenderer
 				o.input = 0
 				if o.phi > 16*pi
 					o.phi = loop(o.phi, 0, 2*pi)
-			
+
 			# transport
 			for o in osc
 				if o.conf.target_out
@@ -513,5 +511,5 @@ class FMSynthesizer extends Synthesizer
 	func override create_pitch_renderer(pitch: int) -> xfer[PitchRenderer]
 		return new FMRenderer(self, pitch)
 
-			
-	
+
+

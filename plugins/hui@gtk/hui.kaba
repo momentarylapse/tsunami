@@ -24,7 +24,7 @@ class extern Toolbar extends Object
 	func extern mut from_source(source: string)
 
 
-class extern Panel extends Object as shared
+class extern Panel extends Object as Sharable
 	var win: Window*
 	func extern override __init__()
 	func extern mut __init__(parent: Panel*, id: string)
@@ -68,6 +68,9 @@ class extern Panel extends Object as shared
 	func extern mut event_x(id: string, msg: string, f: void->void) -> i32
 	func extern mut event_x(id: string, msg: string, f: Painter->void) -> i32
 	func extern mut remove_event_handler(uid: i32)
+	func extern selfref get_event() -> Event&
+	func selfref get_window() -> Window*
+		return win
 
 
 class extern Window extends Panel
@@ -97,6 +100,8 @@ class extern Window extends Panel
 	func extern mut set_cursor_pos(x: i32, y: i32)
 	func extern get_mouse(out x: i32, out y: i32, button: i32, change: i32) -> bool
 	func extern get_key(key: i32) -> bool
+	func is_key_pressed(key: i32) -> bool
+		return get_key(key)
 	func extern virtual mut on_mouse_move(m: vec2)
 	func extern virtual mut on_mouse_wheel(d: vec2)
 	func extern virtual mut on_mouse_enter(m: vec2)
@@ -132,7 +137,6 @@ func extern cancel_runner(id: i32)
 func extern fly(win: shared[Window]) -> future[void]
 func extern fly_and_wait(win: shared[Window])
 # add_key_code(...)
-func extern get_event() -> Event&
 func extern do_single_main_loop()
 func extern file_dialog_open(root: Window*, title: string, dir: os.Path, params: string[]) -> future[os.Path]
 func extern file_dialog_save(root: Window*, title: string, dir: os.Path, params: string[]) -> future[os.Path]
@@ -155,16 +159,16 @@ class clipboard
 class extern Event
 	var id: string
 	var message: string
-	var mouse: vec2
-	var dmouse: vec2
+	var mouse_position: vec2
+	var mouse_delta: vec2
 	var pressure: f32
 	var scroll: vec2
-	var key: i32
+	var key_code: i32
 	var width: i32
 	var height: i32
-	var button_l: bool
-	var button_m: bool
-	var button_r: bool
+	var left_button: bool
+	var middle_button: bool
+	var right_button: bool
 	var row: i32
 	var column: i32
 #	func __delete__()

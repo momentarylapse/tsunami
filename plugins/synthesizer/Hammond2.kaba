@@ -36,7 +36,7 @@ class HammondGrid extends Grid
 	var selected, hover: int
 
 	func override on_draw(c: hui.Painter)
-	
+
 		# points
 		for n=>i in hc.intensity
 			var z0 = vec2(n+1, 0)
@@ -44,7 +44,7 @@ class HammondGrid extends Grid
 			c.set_line_width(2)
 			draw_line2(c, z0, z1, n == selected, n == hover)
 			draw_point2(c, z1, n == selected, n == hover)
-			
+
 	# left button down -> select
 	func override on_left_button_down()
 		selected = hover
@@ -52,7 +52,7 @@ class HammondGrid extends Grid
 
 	func override on_mouse_move()
 		# move
-		if hui.get_event().button_l and (selected >= 0)
+		if panel.get_event().left_button and (selected >= 0)
 			hc.intensity[selected] = clamp(get_mouse2().y, 0, 1)
 			p.changed()
 		else
@@ -88,19 +88,19 @@ Grid ? '' vertical
 		event("release", on_change)
 		event("stutter", on_change)
 		hc := &c.config
-		
+
 		grid.hc := hc
 		grid.p := &self
 		grid.init(self, "drawing")
 		grid.x_axis.set(0.5, NUM_HARMONICS + 0.5, false, "")
 		grid.y_axis.set(0, 1.05, false, "")
-		
+
 	func mut on_change()
 		hc.key_stutter = get_float("stutter") / 100
 		hc.attack = get_float("attack") / 1000
 		hc.release = get_float("release") / 1000
 		changed()
-	
+
 	func override update()
 		redraw("drawing")
 		set_float("stutter", hc.key_stutter * 100)
@@ -152,7 +152,7 @@ class HammondRenderer extends PitchRenderer
 			x = 0
 		for mut i=>a in A
 			a = RA(1000) / RA(pitch_to_freq(pitch) * HARMONIC_FREQS[i])
-			
+
 		#print(str(A))
 		filter.create(FilterType.LOW_PASS_LINEAR, 2500, -10, 2, synth.sample_rate)
 	func override on_config()
@@ -168,7 +168,7 @@ class HammondRenderer extends PitchRenderer
 
 	func override render(out buf: AudioBuffer) -> bool
 		var n = len(buf)
-		
+
 		var b = osci[0].read(n) * (synth.config.intensity[0] * A[0])
 		for i in 1:NUM_HARMONICS
 			b += osci[i].read(n) * (synth.config.intensity[i] * A[i])
@@ -179,7 +179,7 @@ class HammondRenderer extends PitchRenderer
 #			float d = 0
 #			for x,j in phi
 #				d += sin(x) * synth.config.intensity[j] * A[j]
-#				
+#
 #				x += delta_phi * HARMONIC_FREQS[j]
 #				if x > 8*pi
 #					x = loop(x, 0, 2*pi)
@@ -201,6 +201,6 @@ class HammondSynthesizer extends Synthesizer
 
 	func override create_panel() -> xfer[ConfigPanel]
 		return new HammondPanel(self)
-	
+
 	func override create_pitch_renderer(pitch: int) -> xfer[PitchRenderer]
 		return new HammondRenderer(self, pitch)

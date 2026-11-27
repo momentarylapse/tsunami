@@ -7,6 +7,8 @@
 
 
 #include "SignalEditorPort.h"
+
+#include "Session.h"
 #include "SignalEditorTab.h"
 #include "../MouseDelayPlanner.h"
 #include "../ColorScheme.h"
@@ -59,7 +61,7 @@ public:
 			p->draw_line(port->local_to_pixel(port->area.center()), target->local_to_pixel(target->area.center()));
 			p->set_line_width(1);
 		} else {
-			p->draw_line(port->local_to_pixel(port->area.center()), hui::get_event()->m);
+			p->draw_line(port->local_to_pixel(port->area.center()), get_event()->m);
 		}
 	}
 };

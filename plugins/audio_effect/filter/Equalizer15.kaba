@@ -85,7 +85,7 @@ class Equalizer15Panel extends ConfigPanel
 		update()
 
 	func mut on_event()
-		let e = hui.get_event()
+		let e = get_event()
 		for i in 0:NUM_BANDS
 			if e.id == ("slider_{{i}}")
 				c.config.factor[i] = get_float("") * 2

@@ -1087,12 +1087,12 @@ void ViewModeEditMidi::draw_post(Painter *c) {
 
 	// creation preview
 	if (mode == MidiMode::Classical) {
-		if (!hui::get_event()->lbut and (hover().type == HoverData::Type::ClefPosition)) {
+		if (!session->win->get_event()->lbut and (hover().type == HoverData::Type::ClefPosition)) {
 			auto notes = get_creation_notes(&hover(), hover().pos);
 			mp->draw(c, notes);
 		}
 	} else if (mode == MidiMode::Linear) {
-		if (!hui::get_event()->lbut and (hover().type == HoverData::Type::MidiPitch)) {
+		if (!session->win->get_event()->lbut and (hover().type == HoverData::Type::MidiPitch)) {
 			auto notes = get_creation_notes(&hover(), hover().pos);
 			mp->draw(c, notes);
 		}

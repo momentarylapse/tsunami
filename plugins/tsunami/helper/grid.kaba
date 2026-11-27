@@ -41,7 +41,7 @@ struct AxisData #extends Object
 	var val_min_min, val_max_max: float
 	var log_scale: bool
 	var unit: string
-	
+
 
 class GridAxis extends Object #AxisData
 	var data: AxisData
@@ -52,17 +52,17 @@ class GridAxis extends Object #AxisData
 	var grid: Grid&
 	var menu: owned[hui.Menu]
 	var _id: string
-	
+
 	#override void __init__()
 	func override __init__()
 		_id = p2s(&self)
 		freq_as_pitch = false
 		set(0, 1, false, "")
-	
+
 	func mut set_events()
 		grid.panel.event("{{_id}}-mode-freq-hz", on_mode_freq_hz)
 		grid.panel.event("{{_id}}-mode-pitch", on_mode_pitch)
-	
+
 	func mut set(_val_min: float, _val_max: float, _log: bool, _unit: string)
 		#data = (_val_min, _val_max, _val_min, _val_max, _log, _unit)
 		data.val_min = _val_min
@@ -71,12 +71,12 @@ class GridAxis extends Object #AxisData
 		data.val_max_max = _val_max
 		data.log_scale = _log
 		data.unit = _unit
-	
+
 	func rel2val(__v: float) -> float
 		if data.log_scale
 			return log2lin(__v, data.val_min_min, data.val_max_max)
 		return __v * (data.val_max_max - data.val_min_min) + data.val_min_min
-		
+
 	func project(__v: float) -> float
 		if data.log_scale
 			return lin2log(__v, data.val_min, data.val_max) * size + offset
@@ -86,7 +86,7 @@ class GridAxis extends Object #AxisData
 		if data.log_scale
 			return log2lin((__v - offset) / size, data.val_min, data.val_max)
 		return (__v - offset) / size * (data.val_max - data.val_min) + data.val_min
-	
+
 	func mut zoom(p: float, dz: float)
 		var m = unproject(p)
 		if data.log_scale
@@ -96,10 +96,10 @@ class GridAxis extends Object #AxisData
 			data.val_min = clamp(m + (data.val_min - m) * pow(0.9, dz), data.val_min_min, data.val_max_max)
 			data.val_max = clamp(m + (data.val_max - m) * pow(0.9, dz), data.val_min_min, data.val_max_max)
 		grid.redraw()
-		
+
 	func mut on_left_button_down()
 		pass
-		
+
 	func mut on_right_button_down()
 		var m = new hui.Menu(grid.panel)
 		if data.unit == "Hz"
@@ -110,18 +110,18 @@ class GridAxis extends Object #AxisData
 		else
 			m.add("unit: {{data.unit}}", "-dummy-")
 		m.popup(grid.panel)
-	
+
 	func mut on_mode_freq_hz()
 		freq_as_pitch = false
 		grid.redraw()
 	func mut on_mode_pitch()
 		freq_as_pitch = true
 		grid.redraw()
-	
+
 	func mut on_mouse_wheel(mm: float)
-		for w in grid.panel.win
-			if w.get_key(hui.KEY_CONTROL)
-				zoom(mm, hui.get_event().scroll.y)
+		for w in grid.panel.get_window()
+			if w.is_key_pressed(hui.KEY_CONTROL)
+				zoom(mm, grid.panel.get_event().scroll.y)
 
 	func get_lin_partition() -> GridPartition
 		var d = (data.val_max - data.val_min) / size * 150
@@ -136,16 +136,16 @@ class GridAxis extends Object #AxisData
 		var decimals = int(max(-e_floor, 0))
 		var min = float(int(data.val_min / step)) * step
 		var max = data.val_max
-		
+
 		var vv = min
 		while vv <= max and step > 0
 			r.tick.add([vv, 0.5, "{{vv.str2(decimals)}} {{data.unit}}"])
 			if factor < 3
 				r.tick.add([vv + step / 2, 0.2, ""])
 			vv += step
-		
+
 		return r
-		
+
 	func get_log_partition() -> GridPartition
 		let pixel_per_decade = abs(size / log(data.val_max / data.val_min)) * log(10)
 		let size_param = pixel_per_decade / min_label_dist
@@ -172,14 +172,14 @@ class GridAxis extends Object #AxisData
 				if (i == 1) and (vv >= data.val_min) and (vv <= data.val_max)
 					r.tick.add([vv, 0.2, ""])
 		return r
-		
+
 	func get_pitch_partition() -> GridPartition
 		var r: GridPartition
 		var pitch_min = freq_to_pitch(data.val_min)
 		var pitch_max = freq_to_pitch(data.val_max)
 		var density = (pitch_max - pitch_min) / area.width()
 		#print(density)
-		
+
 		for p in int(pitch_min):int(pitch_max+1)
 			var rp = pitch_to_rel(p)
 			var tt: GridTick
@@ -199,12 +199,12 @@ class GridAxis extends Object #AxisData
 				tt.label = pitch_name(p)
 			#else
 			#	tt.weight = tt.weight * 0.7
-			
+
 			tt.weight = tt.weight * clamp(1 - density / xxx, 0, 1)#min(1.0, pow(xxx, 2))
 			#if density < xxx
 			r.tick.add(tt)
 		return r
-		
+
 	func get_partition() -> GridPartition
 		if data.log_scale
 			if freq_as_pitch
@@ -217,13 +217,13 @@ class Grid extends Object
 	var x0, y0: float
 	var plot_area: Rect
 	#var x, y, w, h: float
-	
+
 	var panel: hui.Panel&
 	var id: string
 	var m: vec2
-	
+
 	var x_axis, y_axis: GridAxis
-	
+
 	var col_bg: Color
 	var col_grid: Color
 	var col_line: Color
@@ -231,7 +231,7 @@ class Grid extends Object
 	var col_hover: Color
 	var col_sel: Color
 
-	
+
 	func mut data_init()
 		col_grid = theme.grid
 		col_text = theme.text
@@ -256,8 +256,8 @@ class Grid extends Object
 
 	func unproject3(z: vec3) -> vec3
 		return vec3(x_axis.unproject(z.x), y_axis.unproject(z.y), z.z)
-	
-	
+
+
 	func draw_axis_y(c: hui.Painter, part: GridPartition)
 		for t in part.tick
 			c.set_color(Color.mix(col_bg, col_grid, t.weight))
@@ -269,7 +269,7 @@ class Grid extends Object
 				c.set_color(col_line)
 				c.draw_line([plot_area.x1, yy], [plot_area.x1 + 6, yy])
 				c.draw_str([x0 + 2, yy - 3], t.label)
-	
+
 	func draw_axis_x(c: hui.Painter, part: GridPartition)
 		for t in part.tick
 			c.set_color(Color.mix(col_bg, col_grid, t.weight))
@@ -281,30 +281,30 @@ class Grid extends Object
 				c.set_color(col_line)
 				c.draw_line([xx, plot_area.y2 - 6], [xx, plot_area.y2])
 				c.draw_str([xx - 8, plot_area.y2 + 8], t.label)
-	
+
 	func get_plot_region(_x0: float, _y0: float, _w: float, _h: float) -> Rect
 		return Rect(_x0 + 40, _x0 + _w - 3, _y0 + 3, _y0 + _h -20)
 
 	func mut draw_background(c: hui.Painter, _x0: float, __y0: float, _w: float, _h: float)
 		var _y0 = __y0
-	
+
 		x0 = _x0
 		y0 = _y0 + 3
-	
+
 		plot_area = get_plot_region(_x0, _y0, _w, _h)
 		_y0 += 3
 		var x = plot_area.x1
 		var y = plot_area.y1
 		var w = plot_area.width()
 		var h = plot_area.height()
-		
+
 		x_axis.offset = x
 		x_axis.size = w
 		x_axis.area = Rect(x, x+w, y+h, _h)
 		y_axis.offset = y + h
 		y_axis.size = -h
 		y_axis.area = Rect(_x0, x, _y0, y+h)
-		
+
 		# background
 		if allow_bg
 			c.set_color(col_bg)
@@ -315,7 +315,7 @@ class Grid extends Object
 		draw_axis_x(c, part)
 		part = y_axis.get_partition()
 		draw_axis_y(c, part)
-	
+
 	func draw_curve(c: hui.Painter, fi: FloatInterpolator, fill_below: bool)
 		var pp: vec2[]
 		var tt = range(0, 1, 0.003)
@@ -332,7 +332,7 @@ class Grid extends Object
 		c.set_line_width(2)
 		c.set_color(col_line)
 		c.draw_lines(pp)
-	
+
 	func draw_curve_c(c: hui.Painter, curve: Curve, fill_below: bool)
 		var tt, yy: float[]
 		var pp: vec2[]
@@ -352,7 +352,7 @@ class Grid extends Object
 		c.set_line_width(2)
 		c.set_color(curve.col)
 		c.draw_lines(pp)
-	
+
 	func draw_curve_b(c: hui.Painter, _p: vec2[], fill_below: bool, col: Color)
 		var pp: vec2[]
 		for p in _p
@@ -368,19 +368,19 @@ class Grid extends Object
 		c.set_line_width(0.9)
 		c.set_color(col)
 		c.draw_lines(pp)
-	
-	
+
+
 	func point_color(selected: bool, hover: bool) -> Color
 		if hover
 			return Color.mix(col_hover, col_line, 0.0)
 		if selected
 			return Color.mix(col_sel, col_line, 0.5)#color(0.7, 0, 0, 1)
 		return col_line
-	
+
 	func draw_point_xy(c: hui.Painter, x: float, y: float, selected: bool, hover: bool)
 		let z = vec2(x, y)
 		draw_point2(c, z, selected, hover)
-	
+
 	func draw_point2(c: hui.Painter, p: vec2, selected: bool, hover: bool)
 		let pp = project2(p)
 		c.set_color(point_color(selected, hover))
@@ -388,7 +388,7 @@ class Grid extends Object
 		if hover
 			radius = 5.0
 		c.draw_circle(pp, radius)
-	
+
 	func draw_point3(c: hui.Painter, p: vec3, selected: bool, hover: bool)
 		let pp = project3(p)
 		c.set_color(point_color(selected, hover))
@@ -397,7 +397,7 @@ class Grid extends Object
 			c.draw_str([pp.x, pp.y - 20], "{{pp.z|.1}}")
 			radius = 5.0
 		c.draw_circle(pp._xy, radius)
-	
+
 	func draw_line2(c: hui.Painter, p0: vec2, p1: vec2, selected: bool, hover: bool)
 		let pp0 = project2(p0)
 		let pp1 = project2(p1)
@@ -409,25 +409,24 @@ class Grid extends Object
 		else if selected
 			c.set_color(Color(0.7, 0, 0, 1))
 		c.draw_line(pp0, pp1)
-	
+
 	func get_mouse2() -> vec2
-		return unproject2(hui.get_event().mouse)
-	
+		return unproject2(panel.get_event().mouse_position)
+
 	func get_mouse3(z: float) -> vec3
-		let mx = hui.get_event().mouse.x
-		let my = hui.get_event().mouse.y
-		return unproject3(vec3(mx, my, z))
-		
+		let m = panel.get_event().mouse_position
+		return unproject3(vec3(m.x, m.y, z))
+
 	func mouse_over_point2(q: vec2) -> bool
 		let p = project2(q)
-		return len(hui.get_event().mouse - p) <= 7
-		
+		return len(panel.get_event().mouse_position - p) <= 7
+
 	func mouse_over_point3(q: vec3) -> bool
 		return mouse_over_point2(q._xy)
 
-		
 
-	
+
+
 	func mut on_draw_all(c: hui.Painter)
 		let w = float(c.width)
 		let h = float(c.height)
@@ -435,13 +434,13 @@ class Grid extends Object
 		draw_background(c, 0, 0, w, h)
 		c.set_clip(plot_area)
 		on_draw(c)
-	
+
 	func mut redraw()
 		panel.redraw(id)
-	
+
 	func mut update_mouse()
-		m = hui.get_event().mouse
-	
+		m = panel.get_event().mouse_position
+
 	func mut on_left_button_down_all()
 		update_mouse()
 		if plot_area.inside(m)
@@ -452,12 +451,12 @@ class Grid extends Object
 			x_axis.on_left_button_down()
 		if y_axis.area.inside(m)
 			y_axis.on_left_button_down()
-	
+
 	func mut on_left_button_up_all()
 		update_mouse()
 		if plot_area.inside(m)
 			on_left_button_up()
-	
+
 	func mut on_right_button_down_all()
 		update_mouse()
 		if plot_area.inside(m)
@@ -466,17 +465,17 @@ class Grid extends Object
 			x_axis.on_right_button_down()
 		if y_axis.area.inside(m)
 			y_axis.on_right_button_down()
-	
+
 	func mut on_right_button_up_all()
 		update_mouse()
 		if plot_area.inside(m)
 			on_right_button_up()
-	
+
 	func mut on_mouse_move_all()
 		update_mouse()
 		#if plot_rect.inside(mx, my)
 		on_mouse_move()
-	
+
 	func mut on_mouse_wheel_all()
 		update_mouse()
 		if plot_area.inside(m)
@@ -485,12 +484,12 @@ class Grid extends Object
 			x_axis.on_mouse_wheel(m.x)
 		if y_axis.area.inside(m)
 			y_axis.on_mouse_wheel(m.y)
-	
+
 	func mut on_mouse_leave_all()
 		update_mouse()
 		on_mouse_leave()
 		# TODO...keep track
-	
+
 	func mut on_key_down_all()
 		on_key_down()
 
@@ -510,7 +509,7 @@ class Grid extends Object
 		panel.event_x(id, "hui:key-down", on_key_down_all)
 		x_axis.set_events()
 		y_axis.set_events()
-	
+
 	func virtual mut on_draw(c: hui.Painter)
 	func virtual mut on_left_button_down()
 	func virtual mut on_left_button_down_outside()

@@ -135,7 +135,7 @@ public:
 				string id = format("c-%d:%d", o, i);
 				add_radio_button("", 1+i, 1+o, id);
 				event(id, [&] {
-					auto xx = hui::get_event()->id.sub(2).explode(":");
+					auto xx = get_event()->id.sub(2).explode(":");
 					int oo = xx[0]._int();
 					int ii = xx[1]._int();
 					map[oo] = ii;

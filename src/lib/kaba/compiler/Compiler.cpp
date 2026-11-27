@@ -942,7 +942,7 @@ void Compiler::compile_functions(char *oc, int &ocs) {
 
 	// get function addresses
 	for (auto *f: tree->functions)
-		if (!f->is_extern() and !f->is_template() and !f->is_macro())
+		if (!f->is_extern() and !f->is_template() and !f->is_macro() and f->address == 0)
 			function_update_address(f, list);
 
 	if (!config.target.interpreted)

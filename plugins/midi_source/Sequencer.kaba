@@ -13,7 +13,7 @@ class Config extends Module.Config
 	var beats: int
 	var subbeats: int
 	var pitches: Pitch[]
-	
+
 	func override reset()
 		beats = 4
 		subbeats = 4
@@ -35,29 +35,29 @@ class SequencerSource extends MidiSource
 	var cur_beat = -1
 	var beat_fraction = 1.0
 	var active_pitches: int[]
-	
+
 	func override __init__()
 		super.__init__()
 		in_beats._init_beats(&self, "in")
-	
+
 	func override on_config()
 		#subbeat_length = DEFAULT_SAMPLE_RATE * 60 / config.bpm / config.subbeats
 
 	func override reset_state()
 		cur_beat = -1
 		beat_fraction = 1.0
-	
+
 	func mut tick_end(out buf: MidiEventBuffer, offset: i32)
 		for p in active_pitches
 			buf.add(MidiEvent(offset, p, 0))
 		active_pitches = []
-	
+
 	func mut tick_start(out buf: MidiEventBuffer, offset: i32, subbeat_index: i32)
 		for p in config.pitches
 			if p.is_active(subbeat_index)
 				buf.add(MidiEvent(offset, p.pitch, 1.0))
 				active_pitches.add(p.pitch)
-	
+
 	func mut iterate_beat(out buf: MidiEventBuffer, beat: i32, r: Range, fraction_start: f32, fraction_end: f32)
 		let beat_range = get_beat_range(r, fraction_start, fraction_end)
 		for s in 0:config.subbeats
@@ -67,21 +67,21 @@ class SequencerSource extends MidiSource
 				tick_end(buf, pos - 1)
 			if pos in r
 				tick_start(buf, pos, subbeat_index)
-		
+
 		if (beat_range.end() - 1) in r
 			tick_end(buf, beat_range.end() - 1)
-			
+
 		beat_fraction = fraction_end
 		if fraction_end >= 1.0
 			cur_beat = loop(beat + 1, 0, config.beats)
 			beat_fraction = 0.0
-			
-		
+
+
 	func override read(out midi: MidiEventBuffer) -> i32
 		var beats: Beat[]
 		for mut s in in_beats.source
 			let rr = s.read_beats(beats, midi.samples)
-		
+
 		var offset = 0
 		for b in beats
 			if b.level in [0,1]
@@ -91,9 +91,9 @@ class SequencerSource extends MidiSource
 				# "keep-alive"
 				iterate_beat(midi, cur_beat, RangeTo(offset, b.offset), beat_fraction, b.keep_alive_fraction())
 				offset = b.offset
-			
+
 		return midi.samples
-	
+
 	func override create_panel() -> xfer[ConfigPanel]
 		return new SequencerPanel(self)
 
@@ -104,7 +104,7 @@ class SequencerPanel extends ConfigPanel
 	var width = 0
 	var height = 0
 	var id_runner = -1
-	
+
 	func override __init__(_h: Module)
 		from_source("
 Grid ? '' vertical
@@ -114,28 +114,28 @@ Grid ? '' vertical
 		Label l-beats '/'
 		SpinButton subbeats '4' range=1:32 'tooltip=Number of beat divisions' expandx
 	DrawingArea drawing '' grabfocus expandx expandy")
-	
+
 		event("beats", on_edit)
 		event("subbeats", on_edit)
 		event_x("drawing", "hui:draw", on_draw)
 		event_x("drawing", "hui:left-button-down", on_left_button_down)
 		event_x("drawing", "hui:mouse-move", on_mouse_move)
 		event_x("drawing", "hui:mouse-leave", on_mouse_leave)
-		
+
 		id_runner = hui.run_repeated(0.02, trigger_redraw)
-	
+
 	func override __delete__()
 		hui.cancel_runner(id_runner)
-	
+
 	func get_hover() -> (int,int)?
 		let subbeats = c.config.beats*c.config.subbeats
-		let m = hui.get_event().mouse
+		let m = get_event().mouse_position
 		let k = int((height - m.y) / (height / len(c.config.pitches)))
 		let i = int(m.x / (width / subbeats))
 		if k>=0 and k<len(c.config.pitches) and i>=0 and i<subbeats
 			return (k,i)
 		return nil
-	
+
 	func mut on_left_button_down()
 		hover = get_hover()
 		for h in hover
@@ -151,14 +151,14 @@ Grid ? '' vertical
 	func mut on_mouse_leave()
 		hover = nil
 		redraw("drawing")
-	
+
 	func mut on_draw(p: hui.Painter)
 		width = p.width
 		height = p.height
-		
+
 		p.set_color(theme.background)
 		p.draw_rect([0,width, 0,height])
-		
+
 		let total_fraction = (c.cur_beat + c.beat_fraction) / f32(c.config.beats)
 		let subbeats = c.config.beats*c.config.subbeats
 		let active = i32(subbeats * total_fraction)
@@ -167,7 +167,7 @@ Grid ? '' vertical
 		let border = gridx * 0.05
 		let beat_border = gridx * 0.07 # additional
 		let wbutton = (width - subbeats * border - (c.config.beats-1)*beat_border) / subbeats
-		
+
 		for k=>pitch in c.config.pitches
 			let col0 = theme.pitch_color(pitch.pitch)
 			var x0 = border
@@ -185,23 +185,23 @@ Grid ? '' vertical
 				x0 += wbutton + border
 				if ((i+1) % c.config.subbeats) == 0
 					x0 += beat_border
-		
+
 		if c.cur_beat >= 0
 			p.set_color(Color.GREEN)
 			let x = f32(width) * total_fraction
 			p.draw_line([x,0], [x,height])
-	
+
 	func mut on_edit()
 		c.config.beats = get_int("beats")
 		c.config.subbeats = get_int("subbeats")
 		changed()
 		redraw("drawing")
-	
+
 	func override update()
 		set_int("beats", c.config.beats)
 		set_int("subbeats", c.config.subbeats)
 		redraw("drawing")
-	
+
 	func mut trigger_redraw()
 		redraw("drawing")
 

@@ -11,6 +11,10 @@
 #include "../lib/base/pointer.h"
 #include <functional>
 
+namespace hui {
+	class Event;
+}
+
 class Painter;
 struct vec2;
 
@@ -28,6 +32,7 @@ public:
 	virtual void on_clean_up() {}
 	virtual void on_draw_post(Painter *p) {}
 	scenegraph::SceneGraph *scene_graph = nullptr;
+	hui::Event* get_event();
 };
 
 class MouseDelayPlanner {
@@ -43,7 +48,7 @@ public:
 	owned<MouseDelayAction> action;
 	void prepare(MouseDelayAction *action, const vec2 &m);
 	void start_acting(const vec2 &m);
-	bool update(const vec2 &m);
+	bool update(const vec2& m, const vec2& d);
 	bool has_focus();
 	bool acting();
 	void finish(const vec2 &m);

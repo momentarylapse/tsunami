@@ -164,6 +164,8 @@ public:
 
 	void _connect_menu_to_panel(Menu *menu);
 
+	Event* get_event();
+
 protected:
 
 

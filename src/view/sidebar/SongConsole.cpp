@@ -94,12 +94,12 @@ void SongConsole::on_format() {
 }
 
 void SongConsole::on_tags_edit() {
-	int r = hui::get_event()->row;
+	int r = get_event()->row;
 	if (r < 0)
 		return;
 	editing_cell = true;
 	Tag t = song->tags[r];
-	if (hui::get_event()->column == 0)
+	if (get_event()->column == 0)
 		t.key = get_cell("tags", r, 0);
 	else
 		t.value = get_cell("tags", r, 1);
@@ -108,7 +108,7 @@ void SongConsole::on_tags_edit() {
 }
 
 void SongConsole::on_tags_right_click() {
-	int n = hui::get_event()->row;
+	int n = get_event()->row;
 	menu_tags->enable("tag-delete", n >= 0);
 	menu_tags->open_popup(this);
 }

@@ -107,9 +107,9 @@ void Dial::on_draw(Painter *p) {
 
 bool Dial::on_left_button_down(const vec2 &m) {
 	if (auto g = graph()) {
-		g->_mdp_prepare([this] (const vec2& _m) {
+		g->_mdp_prepare([this, g] (const vec2& _m) {
 			//drag_update(m.x, m.y);
-			auto e = hui::get_event();
+			auto e = g->panel->get_event();
 			if (e->key_code & hui::KEY_SHIFT)
 				set_value(clamp(value - e->d.y * (val_max - val_min) * 0.0002f, val_min, val_max));
 			else
@@ -121,12 +121,14 @@ bool Dial::on_left_button_down(const vec2 &m) {
 }
 
 bool Dial::on_mouse_wheel(const vec2 &d) {
-	auto e = hui::get_event();
-	if (e->key_code & hui::KEY_SHIFT)
-		set_value(clamp(value + d.y * (val_max - val_min) * 0.02f, val_min, val_max));
-	else
-		set_value(clamp(value + d.y * (val_max - val_min) * 0.02f, val_min, val_max));
-	out_value(value);
+	if (auto g = graph()) {
+		auto e = g->panel->get_event();
+		if (e->key_code & hui::KEY_SHIFT)
+			set_value(clamp(value + d.y * (val_max - val_min) * 0.02f, val_min, val_max));
+		else
+			set_value(clamp(value + d.y * (val_max - val_min) * 0.02f, val_min, val_max));
+		out_value(value);
+	}
 	return true;
 }
 

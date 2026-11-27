@@ -295,7 +295,7 @@ hui::AppStatus Tsunami::handle_arguments(const Array<string> &args) {
 			dlg->add_string("list", "true\\<i>more test</i>\\a");
 			dlg->add_string("list", "false\\<i>more test</i>\\b");
 			dlg->event_x("list", "hui:change", [dlg] {
-				auto e = hui::get_event();
+				auto e = dlg->get_event();
 				msg_write(format("edit: %d %d  %s", e->row, e->column, dlg->get_cell("list", e->row, e->column)));
 			});
 			dlg->event("button", [dlg] {

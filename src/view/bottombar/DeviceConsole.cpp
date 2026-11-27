@@ -118,7 +118,7 @@ int DeviceConsole::fav_index(const Device *d) {
 }
 
 void DeviceConsole::on_right_click_device(DeviceType type) {
-	int n = hui::get_event()->row;
+	int n = get_event()->row;
 	if (n >= 0) {
 		popup_device = device_manager->device_list(type)[n];
 		popup->enable("device-delete", !popup_device->present);
@@ -158,7 +158,7 @@ void DeviceConsole::on_add_device(Device* device) {
 }
 
 void DeviceConsole::on_move_device(DeviceType type) {
-	auto e = hui::get_event();
+	auto e = get_event();
 	int source = e->row;
 	int target = e->row_target;
 	//msg_write(format("  move  %d  ->  %d", source, target));

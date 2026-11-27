@@ -450,39 +450,42 @@ void Control::notify(const string &message, bool is_default) {
 	// prevent deleting while handling events
 	shared<Control> temp_owner = this;
 
-	Event e = Event(id, message);
-	//_SendGlobalCommand_(&e);
-	e.is_default = is_default;
-	panel->_send_event_(&e);
+	{
+		Event e = Event(id, message);
+		//_SendGlobalCommand_(&e);
+		e.is_default = is_default;
+		panel->_send_event_(&e);
+	}
 
 	if (!main_window_control)
 		return;
 
 	Window *win = panel->win;
+	auto e = &win->_current_event_;
 	if (message == EventID::MOUSE_MOVE) {
-		win->on_mouse_move(get_event()->m);
+		win->on_mouse_move(e->m);
 	} else if (message == EventID::MOUSE_WHEEL) {
-		win->on_mouse_wheel(get_event()->scroll);
+		win->on_mouse_wheel(e->scroll);
 	} else if (message == EventID::MOUSE_ENTER) {
-		win->on_mouse_enter(get_event()->m);
+		win->on_mouse_enter(e->m);
 	} else if (message == EventID::MOUSE_LEAVE) {
 		win->on_mouse_leave();
 	} else if (message == EventID::LEFT_BUTTON_DOWN) {
-		win->on_left_button_down(get_event()->m);
+		win->on_left_button_down(e->m);
 	} else if (message == EventID::LEFT_BUTTON_UP) {
-		win->on_left_button_up(get_event()->m);
+		win->on_left_button_up(e->m);
 	} else if (message == EventID::MIDDLE_BUTTON_DOWN) {
-		win->on_middle_button_down(get_event()->m);
+		win->on_middle_button_down(e->m);
 	} else if (message == EventID::MIDDLE_BUTTON_UP) {
-		win->on_middle_button_up(get_event()->m);
+		win->on_middle_button_up(e->m);
 	} else if (message == EventID::RIGHT_BUTTON_DOWN) {
-		win->on_right_button_down(get_event()->m);
+		win->on_right_button_down(e->m);
 	} else if (message == EventID::RIGHT_BUTTON_UP) {
-		win->on_right_button_up(get_event()->m);
+		win->on_right_button_up(e->m);
 	} else if (message == EventID::KEY_DOWN) {
-		win->on_key_down(get_event()->key_code);
+		win->on_key_down(e->key_code);
 	} else if (message == EventID::KEY_UP) {
-		win->on_key_up(get_event()->key_code);
+		win->on_key_up(e->key_code);
 	} else if (message == EventID::DRAW) {
 		Painter p(win, id);
 		win->on_draw(&p);

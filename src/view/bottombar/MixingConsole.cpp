@@ -185,7 +185,7 @@ public:
 
 		set_current();
 
-		if (vtrack->track->type == SignalType::Group and (hui::get_event()->m.x > shrink_button_x)) {
+		if (vtrack->track->type == SignalType::Group and (get_event()->m.x > shrink_button_x)) {
 			bool any_shrunk = false;
 			for (auto gm: track_group_members(vtrack->track, false))
 				if (console->mixer[gm->get_index()]->shrunk)

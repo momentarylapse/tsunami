@@ -65,14 +65,14 @@ void EditStringsDialog::on_ok() {
 }
 
 void EditStringsDialog::on_edit() {
-	string id = hui::get_event()->id;
+	string id = get_event()->id;
 	int n = id.sub(6)._int();
 	int p = MaxPitch - 1 - get_int(id);
 	strings[n] = p;
 }
 
 void EditStringsDialog::on_delete() {
-	string id = hui::get_event()->id;
+	string id = get_event()->id;
 	int n = id.sub(7+6)._int();
 	strings.erase(n);
 
@@ -80,7 +80,7 @@ void EditStringsDialog::on_delete() {
 }
 
 void EditStringsDialog::on_add() {
-	string id = hui::get_event()->id;
+	string id = get_event()->id;
 	int n = id.sub(4+6)._int();
 	int pitch = strings[n];
 	strings.insert(pitch, n);

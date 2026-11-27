@@ -82,22 +82,22 @@ void FileWatcher::iterate() {
 			perror("Error while waiting for IO events");
 			return;
 		}
-		constexpr int BUF_LEN = sizeof(inotify_event) + NAME_MAX + 1;
+		constexpr int BUF_LEN = (int)sizeof(inotify_event) + NAME_MAX + 1;
 		char buf[BUF_LEN] __attribute__ ((aligned(8)));
 
-		const ssize_t read_bytes = read(inotify_fd, &buf, BUF_LEN);
+		const int read_bytes = (int)read(inotify_fd, &buf, BUF_LEN);
 		if (read_bytes < 0) {
 			//perror("Error while reading event data");
 			return;
 		}
 
 		int offset = 0;
-		while (read_bytes - offset >= sizeof(inotify_event)) {
+		while (read_bytes - offset >= (int)sizeof(inotify_event)) {
 			auto in_event = (inotify_event*)&buf[offset];
 
 			string name;
 			if (in_event->len > 0)
-				name = string(&buf[offset + sizeof(inotify_event)]);//, in_event->len - 1);
+				name = string(&buf[offset + (int)sizeof(inotify_event)]);//, in_event->len - 1);
 
 			for (auto& i: items)
 				if (i.w == in_event->wd) {
@@ -118,7 +118,7 @@ void FileWatcher::iterate() {
 					if (in_event->mask == IN_MOVED_TO)
 						out_moved({i.path | i.last_move_from, i.path | name});
 				}
-			offset += sizeof(inotify_event) + in_event->len;
+			offset += (int)sizeof(inotify_event) + (int)in_event->len;
 		}
 	}
 #endif

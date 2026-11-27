@@ -633,7 +633,8 @@ bool AudioView::on_right_button_up(const vec2 &m) {
 
 void AudioView::on_mouse_leave() {
 	// TODO check if necessary
-	if (!hui::get_event()->lbut and !hui::get_event()->rbut) {
+	auto e = session->win->get_event();
+	if (!e->lbut and !e->rbut) {
 		hover().clear();
 		force_redraw();
 	}

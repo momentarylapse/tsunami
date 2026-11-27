@@ -111,7 +111,7 @@ class SequencerPanel extends ConfigPanel
 			p.draw_line([x, 0], [x, height])
 
 	func mut on_left_button_down()
-		let m = hui.get_event().mouse
+		let m = get_event().mouse_position
 		let w = float(width) / 16.0
 		let h = float(height) / NUM_TYPES
 		let pos = int(m.x / w)

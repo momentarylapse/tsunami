@@ -43,9 +43,6 @@ class Event {
 	string text() const;
 };
 
-extern Event _hui_event_;
-Event *get_event();
-
 class EventKeyCode {
 public:
 	string id, message;

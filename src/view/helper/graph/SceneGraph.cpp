@@ -32,7 +32,7 @@ bool SceneGraph::on_left_button_down(const vec2 &m) {
 	set_mouse(m);
 	update_hover(m);
 
-	if (hui::get_event()->just_focused)
+	if (panel->get_event()->just_focused)
 		if (!allow_handle_click_when_gaining_focus())
 			return true;
 
@@ -109,7 +109,7 @@ bool SceneGraph::on_right_button_up(const vec2 &m) {
 bool SceneGraph::on_mouse_move(const vec2 &m) {
 	set_mouse(m);
 
-	if (!mdp->update(m)) {
+	if (!mdp->update(m, panel->get_event()->d)) {
 		update_hover(m);
 
 		auto nodes = collect_children_down();
@@ -270,31 +270,31 @@ void SceneGraph::integrate(hui::Panel *_panel, const string &id, std::function<v
 		}
 	});
 	panel->event_x(id, hui::EventID::LEFT_BUTTON_DOWN, [this] {
-		on_left_button_down(hui::get_event()->m);
+		on_left_button_down(panel->get_event()->m);
 		request_redraw();
 	});
 	panel->event_x(id, hui::EventID::LEFT_BUTTON_UP, [this] {
-		on_left_button_up(hui::get_event()->m);
+		on_left_button_up(panel->get_event()->m);
 		request_redraw();
 	});
 	panel->event_x(id, hui::EventID::LEFT_DOUBLE_CLICK, [this] {
-		on_left_double_click(hui::get_event()->m);
+		on_left_double_click(panel->get_event()->m);
 		request_redraw();
 	});
 	panel->event_x(id, hui::EventID::RIGHT_BUTTON_DOWN, [this] {
-		on_right_button_down(hui::get_event()->m);
+		on_right_button_down(panel->get_event()->m);
 		request_redraw();
 	});
 	panel->event_x(id, hui::EventID::RIGHT_BUTTON_UP, [this] {
-		on_right_button_up(hui::get_event()->m);
+		on_right_button_up(panel->get_event()->m);
 		request_redraw();
 	});
 	panel->event_x(id, hui::EventID::MOUSE_WHEEL, [this] {
-		on_mouse_wheel(hui::get_event()->scroll);
+		on_mouse_wheel(panel->get_event()->scroll);
 		request_redraw();
 	});
 	panel->event_x(id, hui::EventID::MOUSE_MOVE, [this] {
-		on_mouse_move(hui::get_event()->m);
+		on_mouse_move(panel->get_event()->m);
 		request_redraw();
 	});
 	panel->event_x(id, hui::EventID::MOUSE_LEAVE, [this] {
@@ -303,28 +303,28 @@ void SceneGraph::integrate(hui::Panel *_panel, const string &id, std::function<v
 		request_redraw();
 	});
 	panel->event_x(id, hui::EventID::KEY_DOWN, [this] {
-		on_key_down(hui::get_event()->key_code);
+		on_key_down(panel->get_event()->key_code);
 	});
 	panel->event_x(id, hui::EventID::KEY_UP, [this] {
-		on_key_up(hui::get_event()->key_code);
+		on_key_up(panel->get_event()->key_code);
 	});
 	panel->event_x(id, hui::EventID::GESTURE_ZOOM_BEGIN, [this] {
-		on_gesture(hui::EventID::GESTURE_ZOOM_BEGIN, hui::get_event()->m, hui::get_event()->scroll);
+		on_gesture(hui::EventID::GESTURE_ZOOM_BEGIN, panel->get_event()->m, panel->get_event()->scroll);
 	});
 	panel->event_x(id, hui::EventID::GESTURE_ZOOM, [this] {
-		on_gesture(hui::EventID::GESTURE_ZOOM, hui::get_event()->m, hui::get_event()->scroll);
+		on_gesture(hui::EventID::GESTURE_ZOOM, panel->get_event()->m, panel->get_event()->scroll);
 	});
 	panel->event_x(id, hui::EventID::GESTURE_ZOOM_END, [this] {
-		on_gesture(hui::EventID::GESTURE_ZOOM_END, hui::get_event()->m, hui::get_event()->scroll);
+		on_gesture(hui::EventID::GESTURE_ZOOM_END, panel->get_event()->m, panel->get_event()->scroll);
 	});
 	panel->event_x(id, hui::EventID::GESTURE_DRAG_BEGIN, [this] {
-		on_gesture(hui::EventID::GESTURE_DRAG_BEGIN, hui::get_event()->m, hui::get_event()->scroll);
+		on_gesture(hui::EventID::GESTURE_DRAG_BEGIN, panel->get_event()->m, panel->get_event()->scroll);
 	});
 	panel->event_x(id, hui::EventID::GESTURE_DRAG, [this] {
-		on_gesture(hui::EventID::GESTURE_DRAG, hui::get_event()->m, hui::get_event()->scroll);
+		on_gesture(hui::EventID::GESTURE_DRAG, panel->get_event()->m, panel->get_event()->scroll);
 	});
 	panel->event_x(id, hui::EventID::GESTURE_DRAG_END, [this] {
-		on_gesture(hui::EventID::GESTURE_DRAG_END, hui::get_event()->m, hui::get_event()->scroll);
+		on_gesture(hui::EventID::GESTURE_DRAG_END, panel->get_event()->m, panel->get_event()->scroll);
 	});
 }
 

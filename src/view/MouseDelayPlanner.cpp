@@ -6,12 +6,16 @@
  */
 
 #include "MouseDelayPlanner.h"
-#include "../lib/hui/config.h"
-#include "../lib/hui/Event.h"
+#include <lib/hui/config.h>
+#include <lib/hui/Event.h>
+#include <lib/hui/Panel.h>
 #include "helper/graph/SceneGraph.h"
 #include <cmath>
 
 namespace scenegraph {
+hui::Event *MouseDelayAction::get_event() {
+	return scene_graph->panel->get_event();
+}
 
 MouseDelayPlanner::MouseDelayPlanner(scenegraph::SceneGraph *sg) {
 	scene_graph = sg;
@@ -29,14 +33,13 @@ void MouseDelayPlanner::prepare(MouseDelayAction *a, const vec2 &m) {
 	action->scene_graph = scene_graph;
 }
 
-bool MouseDelayPlanner::update(const vec2 &m) {
+bool MouseDelayPlanner::update(const vec2& m, const vec2& d) {
 	if (acting()) {
 		action->on_update(m);
 		//view->force_redraw();
 	} else if (has_focus()) {
-		auto e = hui::get_event();
-		dist += fabs(e->d.x) + fabs(e->d.y);
-		if (dist > min_move_to_start)
+		dist += fabsf(d.x) + fabsf(d.y);
+		if (dist > (float)min_move_to_start)
 			start_acting(m);
 	}
 	return has_focus();

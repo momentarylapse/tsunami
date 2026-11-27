@@ -121,8 +121,8 @@ void CurveConsole::on_list_select() {
 }
 
 void CurveConsole::on_list_edit() {
-	int n = hui::get_event()->row;
-	int col = hui::get_event()->column;
+	int n = get_event()->row;
+	int col = get_event()->column;
 	if (n < 0)
 		return;
 	auto c = track_find_curve(track(), targets[n].id);

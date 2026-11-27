@@ -180,7 +180,7 @@ class EqualizerGrid extends Grid
 		redraw()
 
 	func override on_mouse_wheel()
-		let dy = hui.get_event().scroll.y
+		let dy = panel.get_event().scroll.y
 		if hover.e1 >= 0
 			if dy > 0
 				c.peaks[hover.e1].q *= 1.04
@@ -215,7 +215,7 @@ class EqualizerGrid extends Grid
 
 	# hui events
 	func mut on_add_peak()
-		let id = hui.get_event().id
+		let id = panel.get_event().id
 		var t = FilterType.PEAK
 		if id == "add-low-pass"
 			t = FilterType.LOW_PASS
@@ -258,7 +258,7 @@ class EqualizerGrid extends Grid
 		return (HoverType.NONE, -1)
 
 	func override on_mouse_move()
-		if hui.get_event().button_l
+		if panel.get_event().left_button
 			# move
 			if selected.e1 >= 0
 				c.peaks[selected.e1].pitch = freq_to_pitch(get_mouse2().x)
@@ -278,7 +278,7 @@ class EqualizerGrid extends Grid
 
 	# [Delete] -> remove point
 	func override on_key_down()
-		if hui.get_event().key == hui.KEY_DELETE
+		if panel.get_event().key_code == hui.KEY_DELETE
 			on_peak_delete()
 
 	func mut set_buffer(buf: AudioBuffer)

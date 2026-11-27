@@ -1,4 +1,5 @@
 use hui
+use obs
 use .circuit.*
 
 enum SelectionType
@@ -16,7 +17,9 @@ enum Mode
 	ADD_EDGE
 	MOVE_NODE
 
-class CircuitPanel extends hui.Panel
+class CircuitPanel extends hui.Panel as obs.Node
+	var out_selection_changed = obs.Source(&self, &ind, "selection-changed")
+
 	var c: Circuit&
 	var w, h: float
 	var sel: Selection
@@ -36,7 +39,8 @@ class CircuitPanel extends hui.Panel
 
 	func __init__(_c: Circuit)
 		from_source("
-DrawingArea area '' grab-focus")
+Panel ? ''
+	DrawingArea area '' grab-focus")
 
 		c := &_c
 
@@ -58,9 +62,7 @@ DrawingArea area '' grab-focus")
 		event_x("area", "hui:key-down", on_key_down)
 
 	func mut redraw()
-		#redraw("area")
-		for w in get_window()
-			pass
+		redraw("area")
 
 
 	func project_u(i: int, u: float) -> vec2
@@ -104,7 +106,7 @@ DrawingArea area '' grab-focus")
 
 	func mut on_left_button_down()
 		sel.type = SelectionType.NONE
-		var m = hui.get_event().mouse
+		var m = get_event().mouse_position
 		for i=>n in c.nodes
 			if (m - project(n.pos)).length() < 20
 				sel.type = SelectionType.NODE
@@ -134,7 +136,7 @@ DrawingArea area '' grab-focus")
 		else if mode == Mode.DEFAULT
 			if sel.type == SelectionType.NODE
 				mode = Mode.MOVE_NODE
-		on_selection_change()
+		out_selection_changed()
 		redraw("area")
 
 	func mut on_left_button_up()
@@ -144,12 +146,12 @@ DrawingArea area '' grab-focus")
 
 	func mut on_mouse_move()
 		if mode == Mode.MOVE_NODE
-			var m = hui.get_event().mouse
+			var m = get_event().mouse_position
 			c.nodes[sel.index].pos = unproject(m)
 			redraw("area")
 
 	func mut on_key_down()
-		if hui.get_event().key == hui.KEY_DELETE
+		if get_event().key_code == hui.KEY_DELETE
 			if sel.type == SelectionType.EDGE
 				#del c.edges[sel.index]
 				c.edges.remove(sel.index)
@@ -282,7 +284,4 @@ DrawingArea area '' grab-focus")
 
 		p.set_color(COLOR_TEXT)
 		p.draw_str([20, h - 20], "Imax = {{imax}}    Umax = {{umax}}")
-
-	func mut virtual on_selection_change()
-		pass
 

@@ -21,7 +21,7 @@ class UnisonConfig extends Module.Config
 	var type: SynthType
 	var num_voices: int
 	var detune, blend: float
-	
+
 	func override reset()
 		num_voices = 3
 		detune = 0.10
@@ -37,15 +37,15 @@ class UnisonConfig extends Module.Config
 
 class UnisonPanel extends ConfigPanel
 	var fc: UnisonConfig&
-	
+
 	var width, height: float
-	
+
 	var moving, hover: int
-	
+
 	var override c: UnisonSynthesizer&
 	func override __init__(_s: Module)
 		fc := &c.config
-		
+
 		from_source("
 Grid ? ''
 	DrawingArea area '' expandx expandy
@@ -65,7 +65,7 @@ Grid ? ''
 		---|
 		Label ? 'Amplitude' right disabled
 		SpinButton amplitude '' range=0:100:0.001")
-		
+
 		event_x("area", "hui:draw", on_draw)
 		event_x("area", "hui:left-button-down", on_left_button_down)
 		event_x("area", "hui:left-button-up", on_left_button_up)
@@ -75,7 +75,7 @@ Grid ? ''
 		event("detune", on_spin_button)
 		event("blend", on_spin_button)
 		event("amplitude", on_spin_button)
-	
+
 	func t2x(t: float) -> float
 		return width*0.7 * sqrt(t)
 	func v2y(v: float) -> float
@@ -115,7 +115,7 @@ Grid ? ''
 		col2.a = 0.2
 		p.set_color(col2)
 		p.draw_polygon(cc)
-	
+
 	func draw_grabber(p: hui.Painter, t0: float, v0: float, t1: float, v1: float, col: Color, hover: bool)
 		var col2 = Color.mix(col, theme.text_soft2, 0.3)
 		if hover
@@ -124,7 +124,7 @@ Grid ? ''
 		p.set_line_width(2.0)
 		p.draw_line([t2x(t0), v2y(v0)], [t2x(t1), v2y(v1)])
 		p.set_line_width(1)
-	
+
 	func draw_envelope(p: hui.Painter, o: UnisonConfig)
 		var t0: float = 0
 		var t1 = t0 + o.attack
@@ -133,8 +133,8 @@ Grid ? ''
 		draw_curve_lin(p, t0, o.initial, t1, o.peak, Color.RED)
 		draw_curve_lin(p, t1, o.peak, t2, o.sustain, Color.ORANGE)
 		draw_curve_exp(p, t2, o.sustain, t3, 0.01, Color.GREEN)
-		
-		
+
+
 		draw_grabber(p, t1, 0, t1, 1, Color.RED, hover == -10)
 		draw_grabber(p, t2, 0, t2, 1, Color.ORANGE, hover == -11)
 		draw_grabber(p, t3, 0, t3, 1, Color.GREEN, hover == -12)
@@ -149,19 +149,19 @@ Grid ? ''
 			p.draw_str([width - 100, height - 20], "release {{o.release * 1000|.1}} ms")
 		else if hover == -13
 			p.draw_str([width - 100, height - 20], "sustain {{o.sustain * 100|.0}} %")
-		
+
 	func mut on_draw(p: hui.Painter)
 		width = p.width
 		height = p.height
 		p.set_color(theme.background)
 		p.draw_rect([0, width, 0, height])
-		
+
 		draw_envelope(p, fc)
-	
+
 	func get_hover() -> int
-		var e = hui.get_event()
-		var mx = e.mouse.x
-		var my = e.mouse.y
+		var e = get_event()
+		var mx = e.mouse_position.x
+		var my = e.mouse_position.y
 		if my > v2y(1.1)
 			var o = fc
 			if abs(mx - t2x(o.attack)) < 10
@@ -173,7 +173,7 @@ Grid ? ''
 			if mx > t2x(o.attack) and mx < t2x(o.attack + o.decay + o.release) and abs(my - v2y(o.sustain)) < 10
 				return -13
 		return -1
-	
+
 	func mut on_left_button_down()
 		hover = get_hover()
 		moving = -1
@@ -182,9 +182,9 @@ Grid ? ''
 	func mut on_left_button_up()
 		moving = -1
 	func mut on_mouse_move()
-		var e = hui.get_event()
-		var mx = e.mouse.x
-		var my = e.mouse.y
+		var e = get_event()
+		var mx = e.mouse_position.x
+		var my = e.mouse_position.y
 		if moving < -5
 			var o = fc
 			if moving == -10
@@ -209,7 +209,7 @@ Grid ? ''
 		o.blend = get_float("blend")
 		o.amplitude = get_float("amplitude")
 		changed()
-	
+
 	func override update()
 		var o = fc
 		set_int("type", int(o.type))
@@ -247,17 +247,17 @@ class UnisonRenderer extends PitchRenderer
 		osc.env.set2(c.initial, c.peak)
 
 	func override render(out buf: AudioBuffer) -> bool
-	
+
 		var c = &synth.config
 		var vv = [for k in 0:c.num_voices c.blend]
 		vv[c.num_voices/2] = 1.0
-		
+
 		for i in 0:len(buf)
 
 			osc.volume = osc.env.get()
 			if osc.env.just_killed
 				return false
-			
+
 			var output: float = 0
 			for k in 0:c.num_voices
 				var v = osc.volume * vv[k]
@@ -274,7 +274,7 @@ class UnisonRenderer extends PitchRenderer
 				if phi > 16*pi
 					phi = loop(phi, 0, 2*pi)
 				osc.phi[k] = phi
-			
+
 			# transport
 			buf.c[0][i] += output
 		buf.auto_generate_channels()
@@ -289,5 +289,5 @@ class UnisonSynthesizer extends Synthesizer
 	func override create_pitch_renderer(pitch: int) -> xfer[PitchRenderer]
 		return new UnisonRenderer(self, pitch)
 
-			
-	
+
+

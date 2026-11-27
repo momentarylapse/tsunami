@@ -176,8 +176,8 @@ void SampleManagerConsole::update_list() {
 
 void SampleManagerConsole::on_list_edit() {
 	editing_cell = true;
-	int sel = hui::get_event()->row;
-	int col = hui::get_event()->column;
+	int sel = get_event()->row;
+	int col = get_event()->column;
 	if (col == 0)
 		song->edit_sample_name(items[sel]->s, get_cell(id_list, sel, col));
 	//else if (col == 4)
@@ -186,7 +186,7 @@ void SampleManagerConsole::on_list_edit() {
 }
 
 void SampleManagerConsole::on_list_right_click() {
-	int n = hui::get_event()->row;
+	int n = get_event()->row;
 	menu_samples->enable("sample-preview", n >= 0);
 	menu_samples->enable("sample-export", n >= 0);
 	menu_samples->enable("sample-paste", n >= 0);

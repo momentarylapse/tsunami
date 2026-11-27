@@ -135,6 +135,7 @@ public:
 	bool allow_input;
 	InputData input;
 	int mouse_offset_x, mouse_offset_y;
+	Event _current_event_;
 	Control *main_input_control;
 
 	Toolbar *_cdecl get_toolbar(int index);

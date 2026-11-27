@@ -66,6 +66,7 @@ void TemplateClassInstantiatorEnum::add_function_headers(Class* t) {
 			f->param_default_values[1] = add_node_const(c, t->token_id);
 		} else if (f->name == "all") {
 			f->literal_return_type = t->owner->request_implicit_class_list(t, t->token_id);
+			f->effective_return_type = f->literal_return_type;
 			f->param_default_values.resize(1);
 			auto c = t->owner->add_constant(common_types.class_ref, -1, t);
 			c->as_int64() = (int_p)t;

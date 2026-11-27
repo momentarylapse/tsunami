@@ -369,8 +369,8 @@ void ViewModeDefault::on_gesture(const string &id, const vec2 &m, const vec2 &pa
 	if (id == hui::EventID::GESTURE_ZOOM_END) {
 	}
 	if (id == hui::EventID::GESTURE_ZOOM) {
-		view->cam.zoom(hui::get_event()->scroll.x/_zoom_0_, m.x);
-		_zoom_0_ = hui::get_event()->scroll.x;
+		view->cam.zoom(param.x/_zoom_0_, m.x);
+		_zoom_0_ = param.x;
 	}
 }
 

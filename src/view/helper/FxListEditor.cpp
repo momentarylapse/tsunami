@@ -148,20 +148,20 @@ void FxListEditor::on_select() {
 }
 
 void FxListEditor::on_edit() {
-	int n = hui::get_event()->row;
+	int n = panel->get_event()->row;
 	if (n >= 0)
-		track->enable_effect(track->fx[n].get(), panel->get_cell("", n, hui::get_event()->column)._bool());
+		track->enable_effect(track->fx[n].get(), panel->get_cell("", n, panel->get_event()->column)._bool());
 }
 
 void FxListEditor::on_move() {
-	int s = hui::get_event()->row;
-	int t = hui::get_event()->row_target;
+	int s = panel->get_event()->row;
+	int t = panel->get_event()->row_target;
 	track->move_effect(s, t);
 }
 
 void FxListEditor::on_right_click() {
 	menu = hui::create_resource_menu("popup-menu-fx-list", panel);
-	int n = hui::get_event()->row;
+	int n = panel->get_event()->row;
 	menu->enable("fx-delete", n >= 0);
 	menu->enable("fx-enabled", n >= 0);
 	if (n >= 0)

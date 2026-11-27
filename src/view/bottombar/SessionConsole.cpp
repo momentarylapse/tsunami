@@ -113,7 +113,7 @@ void SessionConsole::on_list_double_click() {
 }
 
 void SessionConsole::on_right_click() {
-	int n = hui::get_event()->row;
+	int n = get_event()->row;
 	if (n >= 0) {
 		auto &l = session_labels[n];
 		popup_menu->enable("session-load", l.is_backup() or l.is_persistent());

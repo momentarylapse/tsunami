@@ -350,7 +350,7 @@ TsunamiWindow::TsunamiWindow(Session *_session) :
 	session->out_mode_changed >> in_update;
 	
 	event("*", [this] {
-		view->on_command(hui::get_event()->id);
+		view->on_command(get_event()->id);
 	});
 
 	// first time start?

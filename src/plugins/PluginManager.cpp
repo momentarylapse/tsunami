@@ -63,6 +63,8 @@ void PluginManager::link_app_data() {
 	ctx->register_package_init("hui", this->plugin_dir_static() | "hui@gtk", &export_package_hui);
 	ctx->register_package_init("fft", this->plugin_dir_static() | "fft", &export_package_fft);
 	ctx->register_package_init("obs", this->plugin_dir_static() | "obs", &export_package_obs);
+	ctx->register_package_init("linalg", this->plugin_dir_static() | "linalg", nullptr);
+	ctx->register_package_init("circuit", this->plugin_dir_static() | "circuit", nullptr);
 	ctx->register_package_init("tsunami", this->plugin_dir_static() | "tsunami", &PluginManager::export_kaba_package_tsunami);
 }
 

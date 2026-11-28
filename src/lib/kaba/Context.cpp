@@ -170,7 +170,8 @@ Package* Context::try_load_package_dir(const Path& dir) {
 	for (const auto& init: package_inits)
 		if (init.dir == dir) {
 			Exporter exporter(this, package);
-			init.f(&exporter);
+			if (init.f)
+				init.f(&exporter);
 			return package;
 		}
 
@@ -181,11 +182,16 @@ Package* Context::try_load_package_dir(const Path& dir) {
 
 Package::Package(const string& _name, const string& _version, const Path& _directory, Context* ctx) {
 	name = _name;
+	base_name = name.explode("@")[0];
 	version = _version;
 	directory = _directory;
 	directory_dynamic = ctx->installation_root() | name;
 	is_installed = (directory == default_directory(ctx));
 	is_internal = directory.is_empty();
+}
+
+bool Package::matches(const string& _name) const {
+	return _name == name or _name == base_name;
 }
 
 Path Package::default_directory(Context* ctx) const {
@@ -442,12 +448,12 @@ constexpr int MAX_IMPORT_DIRECTORY_PARENTS = 5;
 Package* Context::get_package_by_name(const string& name, const Path& caller) {
 	// internal
 	for (auto p: weak(internal_packages))
-		if (p->name == name)
+		if (p->matches(name))
 			return p;
 
 	// already loaded?
 	for (auto p: weak(external_packages))
-		if (p->name == name)
+		if (p->matches(name))
 			return p;
 
 	// packages provided by host program

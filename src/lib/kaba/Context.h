@@ -51,7 +51,8 @@ struct CompilerError {
 
 struct Package : Sharable<base::Empty> {
 	Package(const string& name, const string& version, const Path& directory, Context* ctx);
-	string name;
+	string base_name; // "hui"
+	string name; // "hui@gtk"
 	string version;
 	Path directory;
 	Path directory_dynamic;
@@ -60,6 +61,7 @@ struct Package : Sharable<base::Empty> {
 	owned<ExternalLinkData> external;
 	shared<Module> main_module;
 	bool auto_import = false;
+	bool matches(const string& name) const;
 	Path default_directory(Context* ctx) const;
 	std::function<void*(const string&)> get_global_symbol;
 };

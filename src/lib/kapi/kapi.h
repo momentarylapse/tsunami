@@ -31,7 +31,7 @@ struct IContext {
 	virtual void _execute_single_command_throw(const string& cmd) = 0;
 	virtual void clean_up() = 0;
 	virtual const Class* get_dynamic_type(const VirtualBase* o) const = 0;
-	virtual Package* get_package(const string& name) const = 0;
+	virtual Package* _get_package_deprecated(const string& name) = 0;
 	virtual string type_name(const Class* c) const = 0;
 	virtual Any dynify(const void* p, const Class* type) const = 0;
 	virtual void unwrap_any(const Any &aa, void *var, const Class *type) const = 0;
@@ -49,6 +49,8 @@ struct IContext {
 	virtual base::result<shared<Module>> create_module_for_source(const string& source, const Path& filename, CompilerFlags flags=CompilerFlags::None) = 0;
 	virtual base::result_void execute_single_command(const string& cmd) = 0;
 	virtual Array<CompilerError>& get_errors() = 0;
+	virtual Package* get_package_by_name(const string& name, const Path& caller) = 0;
+	virtual Package* get_package_for(const Path& path) = 0; // dir or file
 
 	shared_array<Module> public_modules;
 	shared_array<Package> internal_packages;

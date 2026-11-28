@@ -81,6 +81,7 @@ struct Context : IContext {
 	};
 	Array<PackageInit> package_inits;
 	void register_package_init(const string& name, const Path& dir, std::function<void(IExporter*)> f) override;
+	owned<Package> dummy_package;
 
 	Context();
 	~Context() override;
@@ -105,9 +106,11 @@ struct Context : IContext {
 	const Class* get_dynamic_type(const VirtualBase* p) const override;
 
 	// internal or already loaded
-	Package* get_package(const string& name) const override;
-	Package* get_package_at(const Path& dir);
-	Package* try_load_package(const Path& dir);
+	Package* _get_package_deprecated(const string& name) override;
+	Package* get_package_by_name(const string& name, const Path& caller) override;
+	Package* get_package_for(const Path& path) override;
+	Package* load_package_for(const Path& path);
+	Package* try_load_package_dir(const Path& dir);
 
 	string type_name(const Class* c) const override;
 	Any dynify(const void* p, const Class* type) const override;

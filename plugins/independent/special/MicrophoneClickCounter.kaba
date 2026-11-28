@@ -3,12 +3,14 @@
 use hui
 use tsunami.*
 use tsunami.helper.tone.*
-use midi_source.Click.*
-use audio_effect.special.ClickCounter.*
+use ...midi_source.Click.*
+use ...audio_effect.special.ClickCounter.*
 
 
 class ClickCounterPanel extends ConfigPanel
 	var override c: MicrophoneClickCounter&
+	var runner_id: int
+
 	func override __init__(_c: Module)
 		#super.__init__("Click Counter", 300, 175, _counter.session.win, false)
 		from_source("
@@ -24,13 +26,12 @@ Panel ? ''
 		event("inc", on_increase)
 		event("dec", on_decrease)
 
-		id = hui.run_repeated(0.05, poll)
+		runner_id = hui.run_repeated(0.05, poll)
 
 	func override __delete__()
-		hui.cancel_runner(id)
-	func poll()
+		hui.cancel_runner(runner_id)
+	func mut poll()
 		redraw("drawing")
-	var id: int
 
 
 
@@ -53,11 +54,11 @@ Panel ? ''
 		p.set_color(theme.text)
 		p.draw_str([100, 100], str(c.click_counter.counter))
 
-	func on_increase()
+	func mut on_increase()
 		c.click_counter.counter ++
 		redraw("drawing")
 
-	func on_decrease()
+	func mut on_decrease()
 		c.click_counter.counter --
 		redraw("drawing")
 
@@ -95,7 +96,7 @@ class MicrophoneClickCounter extends TsunamiPlugin
 		if click_counter.emit
 			source.click()
 			click_counter.emit = false
-		for p in panel
+		for mut p in panel
 			p.redraw("drawing")
 
 

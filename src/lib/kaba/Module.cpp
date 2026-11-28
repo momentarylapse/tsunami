@@ -90,7 +90,8 @@ void Module::set_variable(const string &name, void *data) {
 }
 
 Module::Module(Context *c, const Path &_filename) {
-    context = c;
+	context = c;
+	package = nullptr;
 	filename = _filename;
 
 	just_analyse = false;

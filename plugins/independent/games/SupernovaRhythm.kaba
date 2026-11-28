@@ -1,5 +1,5 @@
 use tsunami.*
-use pitch_detector.Test.*
+use ...pitch_detector.Test.*
 use hui
 
 class SNRPanel extends ConfigPanel
@@ -28,7 +28,7 @@ Grid ? ''
 	func override __delete__()
 		hui.cancel_runner(runner)
 
-	func on_update()
+	func mut on_update()
 		redraw("area")
 
 	func on_button()

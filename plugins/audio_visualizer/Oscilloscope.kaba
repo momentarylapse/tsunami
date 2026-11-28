@@ -7,25 +7,25 @@ const NUM_SAMPLES = 4096
 
 class OscilloscopePanel extends ConfigPanel
 	var override c: Oscilloscope&
-	
+
 	func override __init__(_osci: Module)
 		from_source("
 DrawingArea area '' height=200 expandy")
-	
+
 		event_x("area", "hui:draw", on_draw)
-		
+
 		c.out_changed >> create_sink(on_update)
-	
-	func on_update()
+
+	func mut on_update()
 		redraw("area")
-	
+
 	func mut on_draw(p: hui.Painter)
 		var w = p.width
 		var h = p.height
-		
+
 		p.set_color(theme.background)
 		p.draw_rect([0, w, 0, h])
-		
+
 		var buf: AudioBuffer
 		c.ring_buffer.peek(buf, NUM_SAMPLES, RingBuffer.PeekMode.BACKWARD_COPY_WRAP)
 		p.set_color(Color(0,1,0, 0.2))
@@ -42,13 +42,13 @@ DrawingArea area '' height=200 expandy")
 
 class Oscilloscope extends AudioVisualizer
 	#AudioBuffer buffer
-	
+
 	func override reset_state()
 		#buffer.clear()
-	
+
 	func override process(buf: AudioBuffer)
 		#buffer = buf
-		
+
 	func override create_panel() -> xfer[ConfigPanel]
 		return new OscilloscopePanel(self)
 

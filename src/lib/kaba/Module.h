@@ -20,6 +20,7 @@ struct Variable;
 struct Constant;
 struct SyntaxTree;
 class Interpreter;
+struct Package;
 struct Context;
 
 
@@ -50,7 +51,8 @@ public:
 
 	Path filename;
 	owned<SyntaxTree> tree;
-    Context *context;
+	Context* context;
+	Package* package;
 
 	char *opcode; // executable code
 	int opcode_size;

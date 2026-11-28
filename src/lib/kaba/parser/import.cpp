@@ -8,101 +8,40 @@
 #include "../kaba.h"
 #include "Parser.h"
 #include "import.h"
-#include "../../os/filesystem.h"
-#include "../../os/msg.h"
-#include "../../os/app.h"
-
-
-const int MAX_IMPORT_DIRECTORY_PARENTS = 5;
+#include <lib/os/filesystem.h>
+#include <lib/os/msg.h>
+#include <lib/os/app.h>
 
 namespace kaba {
 
 extern Array<shared<Module>> loading_module_stack;
 void SetImmortal(SyntaxTree *ps);
 
-/*string canonical_import_name(const string &s) {
-	return s.lower().replace(" ", "").replace("_", "").replace("-", "");
-}
 
-string dir_has(const Path &dir, const string &name) {
-	auto list = os::fs::search(dir, "*", "fd");
-	for (auto &e: list)
-		if (canonical_import_name(e.str()) == name)
-			return e.str();
-	return "";
-}
-
-Path import_dir_match(const Path &dir0, const string &name) {
-	auto xx = name.replace(".kaba", "").explode("/");
-	Path filename = dir0;
-
-	// parents matching?
-	for (int i=0; i<xx.num-1; i++) {
-		string e = dir_has(filename, canonical_import_name(xx[i]));
-		if (e == "")
-			return Path::EMPTY;
-		filename |= e;
-	}
-	{
-		// direct file  zzz.kaba?
-		string e = dir_has(filename, canonical_import_name(xx.back() + ".kaba"));
-		if (e != "") {
-			filename |= e;
-			return filename;
-		}
-
-		// package  zzz/zzz.kaba  or  zzz/main.kaba?
-		e = dir_has(filename, canonical_import_name(xx.back()));
-		if (e == "")
-			return Path::EMPTY;
-		filename |= e;
-		if (os::fs::exists(filename | (xx.back() + ".kaba")))
-			return filename | (xx.back() + ".kaba");
-		if (os::fs::exists(filename | "main.kaba"))
-			return filename | "main.kaba";
-		return Path::EMPTY;
-	}
-	return filename;
-
-	if (os::fs::exists(dir0 | name))
-		return dir0 | name;
-	return Path::EMPTY;
-}*/
-
-Path check_package_dir(const Path& dir, const string& package_name, const string& name) {
+Path try_find_in_package(Package* p, const string& name) {
 	// msg_write(format("CHECK %s  %s", dir, name));
 	auto xx = name.explode("/");
 	string name2 = name;
-	if (xx.num >= 2 and xx[0] == package_name)
+	if (xx.num >= 2 and xx[0] == p->name)
 		name2 = implode(xx.sub_ref(1), "/");
 
-	const auto fn = dir | (name2 + ".kaba");
+	const auto fn = p->directory | (name2 + ".kaba");
 	if (os::fs::exists(fn))
 		return fn;
 	return Path::EMPTY;
 }
 
-Path find_installed_package_import(Context* ctx, string& package_name, const string &name) {
+struct ImportLocation {
+	Package* package = nullptr;
+	Path filename; // absolute or relative to current working dir
+};
 
-	// packages provided by host program
-	for (auto& i: ctx->package_inits)
-		if (i.name == package_name)
-			if (auto fn = check_package_dir(i.dir, package_name, name))
-				return fn;
-
-	// system wide install
-	if (auto fn = check_package_dir(ctx->packages_root() | package_name, package_name, name))
-		return fn;
-
-	return Path::EMPTY;
-}
-
-Path find_import_module_file(Module *s, const string &_name) {
+base::optional<ImportLocation> find_import_module_file(Module *s, const string &_name) {
 	string name = _name.replace(".kaba", "");
 	name = name.replace(".", "/");
 
 	if (name.head(1) == "/") {
-		// relative....
+		// relative module.... (same package)
 
 		// count leading /s
 		int n = 0;
@@ -111,32 +50,18 @@ Path find_import_module_file(Module *s, const string &_name) {
 
 		Path filename = (s->filename.parent() | string("../").repeat(n-1)).canonical() | (name.sub(n) + ".kaba");
 		if (os::fs::exists(filename))
-			return filename;
+			return ImportLocation{nullptr, filename};
+
 	} else if (name.num > 0) {
-		// "absolute"...
+		// package...
 
-		string wanted_package_name = name.explode("/")[0];
+		string package_name = name.explode("/")[0];
 
-		// already loaded package
-		for (auto p: s->context->external_packages)
-			if (p->name == wanted_package_name)
-				if (auto fn = check_package_dir(p->directory, p->name, name))
-					return fn;
-
-		// installed?
-		if (auto fn = find_installed_package_import(s->context, wanted_package_name, name))
-			return fn;
-
-		// fallback: local/relative path
-		//  useful for editors finding not-installed packages
-		for (int i=0; i<MAX_IMPORT_DIRECTORY_PARENTS; i++) {
-			const auto dir = (s->filename.parent() | string("../").repeat(i)).canonical() | wanted_package_name;
-			if (os::fs::exists(dir))
-				if (auto fn = check_package_dir(dir, wanted_package_name, name))
-					return fn;
-		}
+		if (auto p = s->context->get_package_by_name(package_name, s->filename))
+			if (auto fn = try_find_in_package(p, name))
+				return ImportLocation{p, fn};
 	}
-	return Path::EMPTY;
+	return base::None;
 }
 
 shared<Module> get_import_module(Parser* parser, const string& name, int token_id) {
@@ -146,19 +71,20 @@ shared<Module> get_import_module(Parser* parser, const string& name, int token_i
 		if (p->main_module->filename.str() == name)
 			return p->main_module;
 
-	Path filename = find_import_module_file(parser->tree->module, name);
-	if (!filename)
+	auto location = find_import_module_file(parser->tree->module, name);
+	if (!location)
 		return nullptr;
 		//parser->do_error(format("can not find import '%s'", name), token_id);
 
 	for (auto ss: weak(loading_module_stack))
-		if (ss->filename == filename)
+		if (ss->filename == location->filename)
 			parser->do_error("recursive import", token_id);
 
 	msg_right();
 	shared<Module> include;
 	try {
-		include = parser->context->_load_module_throw(filename, parser->tree->module->just_analyse or config.fully_linear_output);
+		include = parser->context->_load_module_throw(location->filename, parser->tree->module->just_analyse or config.fully_linear_output);
+		include->package = location->package;
 		// os-includes will be appended to syntax_tree... so don't compile yet
 	} catch (kaba::Exception &e) {
 		msg_left();

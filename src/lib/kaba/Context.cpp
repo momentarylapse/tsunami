@@ -81,6 +81,7 @@ Context::Context() {
 	_installation_root = os::app::home_directory | ".kaba";
 	template_manager = new TemplateManager(this);
 	external = new ExternalLinkData(this);
+	dummy_package = new Package("-dummy-", "", Path::EMPTY, this);
 }
 
 Context::~Context() {
@@ -120,24 +121,39 @@ void try_import_dynamic_library_for_package(Package* p, Context* ctx) {
 #endif
 }
 
-Package* Context::get_package_at(const Path& dir) {
-	// already initialized?
+Package* Context::get_package_for(const Path& path) {
+	// already loaded?
 	for (const auto p: weak(external_packages))
-		if (p->directory == dir)
+		if (path.is_in(p->directory))
 			return p;
 
-	return try_load_package(dir);
+	return load_package_for(path);
 }
 
-Package* Context::try_load_package(const Path& dir) {
+Package* Context::load_package_for(const Path& path) {
+	Path dir = path.absolute().canonical();
+	for (int i=0; i<5; i++) {
+		if (auto p = try_load_package_dir(dir))
+			return p;
+		dir = dir.parent();
+	}
+
+	return dummy_package.get();
+}
+
+
+Package* Context::try_load_package_dir(const Path& dir) {
 	// is a package directory?
 	if (!os::fs::exists(dir | ".kaba-package"))
 		return nullptr;
-	// TODO check parents...?
+
 
 	// new package
 	auto package = new Package(dir.basename(), "0", dir, this);
 	external_packages.add(package);
+
+	if (config.show_filenames)
+		msg_write(format("loading package  %s   %s", package->name, dir));
 
 	// parse info
 	{
@@ -187,11 +203,12 @@ shared<Module> Context::_load_module_throw(const Path& filename, bool just_analy
 		if (ps->filename == _filename)
 			return ps;
 
-	// package?
-	get_package_at(filename.parent());
+	// in package?
+	auto p = get_package_for(filename);
 
 	// load
 	auto module = create_empty_module(filename);
+	module->package = p;
 	module->load(filename, just_analyse);
 
 	// store module in database
@@ -415,15 +432,42 @@ xfer<Context> Context::create() {
 	return c;
 }
 
-Package* Context::get_package(const string &name) const {
+Package* Context::_get_package_deprecated(const string& name) {
+	return get_package_by_name(name, "");
+}
+
+
+constexpr int MAX_IMPORT_DIRECTORY_PARENTS = 5;
+
+Package* Context::get_package_by_name(const string& name, const Path& caller) {
+	// internal
 	for (auto p: weak(internal_packages))
 		if (p->name == name)
 			return p;
+
+	// already loaded?
 	for (auto p: weak(external_packages))
 		if (p->name == name)
 			return p;
-	// argh, should change the interface...
-	return const_cast<Context*>(this)->try_load_package(packages_root() | name);
+
+	// packages provided by host program
+	for (auto& i: package_inits)
+		if (i.name == name)
+			if (auto p = try_load_package_dir(i.dir))
+				return p;
+
+	// installed?
+	if (auto p = try_load_package_dir(packages_root() | name))
+		return p;
+
+	// fallback... parents of caller
+	//  useful for editors finding not-installed packages
+	for (int i=0; i<MAX_IMPORT_DIRECTORY_PARENTS; i++) {
+		const auto dir = (caller.parent() | string("../").repeat(i)).canonical() | name;
+		if (auto p = try_load_package_dir(dir))
+			return p;
+	}
+	return nullptr;
 }
 
 Path Context::installation_root() const {
@@ -439,7 +483,7 @@ void Context::set_installation_root(const Path &dir) {
 }
 
 void* Context::get_global_symbol(const string& package, const string& name) {
-	if (auto p = get_package(package))
+	if (auto p = get_package_by_name(package, ""))
 		if (p->get_global_symbol)
 			return p->get_global_symbol(name);
 	return nullptr;

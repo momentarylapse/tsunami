@@ -370,10 +370,14 @@ void *get_gtk_image_paintable(const string &image) {
 		if (img->type == 0) {
 		} else if (img->type == 1) {
 			if (!img->paintable) {
-				img->pix_buf = gdk_pixbuf_new_from_data((guchar*)img->image->data.data, GDK_COLORSPACE_RGB, true, 8, img->image->width, img->image->height, img->image->width * 4, nullptr, nullptr);
+				msg_todo("FIXME: image in ListView... replace gdk_texture_new_for_pixbuf()  " + image);
+
+				// could use g_mapped_file_new() to write into a file
+				// then gdk_texture_new_from_bytes()
+				/*img->pix_buf = gdk_pixbuf_new_from_data((guchar*)img->image->data.data, GDK_COLORSPACE_RGB, true, 8, img->image->width, img->image->height, img->image->width * 4, nullptr, nullptr);
 				img->paintable = gdk_texture_new_for_pixbuf(GDK_PIXBUF(img->pix_buf));
 				for (int i=0; i<1000; i++)
-					g_object_ref(GDK_TEXTURE(img->paintable));
+					g_object_ref(GDK_TEXTURE(img->paintable));*/
 			}
 			return img->paintable;
 		}

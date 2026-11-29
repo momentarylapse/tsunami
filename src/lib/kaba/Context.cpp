@@ -80,8 +80,7 @@ Path absolute_module_path(const Path &filename) {
 Context::Context() {
 	_installation_root = os::app::home_directory | ".kaba";
 	template_manager = new TemplateManager(this);
-	external = new ExternalLinkData(this);
-	dummy_package = new Package("-dummy-", "", Path::EMPTY, this);
+	global_package = new Package("-global-", "", Path::EMPTY, this);
 }
 
 Context::~Context() {
@@ -104,7 +103,7 @@ void try_import_dynamic_library_for_package(Package* p, Context* ctx) {
 #endif
 
 	if (files.num == 1) {
-		Exporter e(ctx, p);
+		Exporter e(p);
 		auto handle = dlopen((dir | files[0]).c_str(), RTLD_NOW|RTLD_LOCAL);
 		typedef void t_f(Exporter*);
 		if (auto f = (t_f*)dlsym(handle, "export_symbols")) {
@@ -122,6 +121,8 @@ void try_import_dynamic_library_for_package(Package* p, Context* ctx) {
 }
 
 Package* Context::get_package_for(const Path& path) {
+	if (path.extension() != "kaba")
+		return global_package.get();
 	// already loaded?
 	for (const auto p: weak(external_packages))
 		if (path.is_in(p->directory))
@@ -138,7 +139,7 @@ Package* Context::load_package_for(const Path& path) {
 		dir = dir.parent();
 	}
 
-	return dummy_package.get();
+	return global_package.get();
 }
 
 
@@ -169,7 +170,7 @@ Package* Context::try_load_package_dir(const Path& dir) {
 	// package init override?
 	for (const auto& init: package_inits)
 		if (init.dir == dir) {
-			Exporter exporter(this, package);
+			Exporter exporter(package);
 			if (init.f)
 				init.f(&exporter);
 			return package;
@@ -181,13 +182,15 @@ Package* Context::try_load_package_dir(const Path& dir) {
 }
 
 Package::Package(const string& _name, const string& _version, const Path& _directory, Context* ctx) {
+	context = ctx;
 	name = _name;
 	base_name = name.explode("@")[0];
 	version = _version;
 	directory = _directory;
 	directory_dynamic = ctx->installation_root() | name;
-	is_installed = (directory == default_directory(ctx));
+	is_installed = (directory == default_directory(context));
 	is_internal = directory.is_empty();
+	external = new ExternalLinkData(this);
 }
 
 bool Package::matches(const string& _name) const {
@@ -196,6 +199,12 @@ bool Package::matches(const string& _name) const {
 
 Path Package::default_directory(Context* ctx) const {
 	return ctx->packages_root() | name;
+}
+
+shared<Module> Package::create_empty_module(const Path &filename) {
+	shared s = context->create_empty_module(filename);
+	s->package = this;
+	return s;
 }
 
 shared<Module> Context::_load_module_throw(const Path& filename, bool just_analyse) {
@@ -213,8 +222,7 @@ shared<Module> Context::_load_module_throw(const Path& filename, bool just_analy
 	auto p = get_package_for(filename);
 
 	// load
-	auto module = create_empty_module(filename);
-	module->package = p;
+	auto module = p->create_empty_module(filename);
 	module->load(filename, just_analyse);
 
 	// store module in database
@@ -276,6 +284,7 @@ base::result<shared<Module>> Context::create_module_for_source(const string& sou
 
 shared<Module> Context::create_empty_module(const Path &filename) {
 	shared s = new Module(this, filename);
+	s->package = get_package_for(filename);
     return s;
 }
 
@@ -423,7 +432,7 @@ void Context::clean_up() {
 	global_operators.clear();
 	public_modules.clear();
 	internal_packages.clear();
-	external->reset();
+	global_package->external->reset();
 }
 
 extern Context *_secret_lib_context_;

@@ -577,7 +577,7 @@ void Class::add_function(SyntaxTree *s, Function *f, bool as_virtual, bool overr
 				msg_write("VVVVV +");
 			f->virtual_index =  max(vtable.num, 2);
 			if (flags_has(f->name_space->flags, Flags::Extern))
-				f->virtual_index = s->module->context->external->process_class_offset(cname(owner->base_class), f->name, f->virtual_index);
+				f->virtual_index = s->module->package->external->process_class_offset(cname(owner->base_class), f->name, f->virtual_index);
 			if ((f->name == Identifier::func::Delete) and (config.target.abi == Abi::AMD64_WINDOWS or config.target.abi == Abi::X86_WINDOWS))
 				f->virtual_index = 1;
 		}

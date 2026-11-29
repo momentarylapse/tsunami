@@ -421,7 +421,7 @@ void Parser::realize_enum(shared<Node> node, Class *_namespace) {
 			next_value = cv->as_const()->as_int();
 		} else if (flags_has(_class->flags, Flags::Extern)) {
 			// linked from host program?
-			next_value = context->external->process_class_offset(_class->cname(_namespace), c->name, next_value);
+			next_value = tree->module->package->external->process_class_offset(_class->cname(_namespace), c->name, next_value);
 		}
 		c->as_int() = (next_value ++);
 
@@ -469,7 +469,7 @@ void parser_class_add_element(Parser *p, Class *_class, const string &name, cons
 	} else {
 		_offset = mem_align(_offset, type->alignment);
 		if (flags_has(_class->flags, Flags::Extern))
-			_offset = p->context->external->process_class_offset(_class->cname(p->tree->base_class), name, _offset);
+			_offset = p->tree->module->package->external->process_class_offset(_class->cname(p->tree->base_class), name, _offset);
 		auto el = ClassElement(name, type, _offset, token_id);
 		_class->elements.add(el);
 		_offset += (int)type->size;
@@ -639,7 +639,7 @@ Class* Parser::realize_class(shared<Node> node, Class* name_space, const string&
 }
 
 void Parser::post_process_newly_parsed_class(Class *_class, int size) {
-	auto external = context->external.get();
+	auto external = tree->module->package->external.get();
 
 	for (const auto [c,n]: restore_namespace_mapping)
 		if (c == _class)

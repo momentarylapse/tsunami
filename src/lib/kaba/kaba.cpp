@@ -11,7 +11,7 @@
 
 namespace kaba {
 
-string Version = "0.21.4.0";
+string Version = "0.21.4.1";
 
 //#define ScriptDebug
 

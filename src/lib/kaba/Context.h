@@ -51,6 +51,7 @@ struct CompilerError {
 
 struct Package : Sharable<base::Empty> {
 	Package(const string& name, const string& version, const Path& directory, Context* ctx);
+	Context* context;
 	string base_name; // "hui"
 	string name; // "hui@gtk"
 	string version;
@@ -61,15 +62,20 @@ struct Package : Sharable<base::Empty> {
 	owned<ExternalLinkData> external;
 	shared<Module> main_module;
 	bool auto_import = false;
+	std::function<void*(const string&)> get_global_symbol;
+
 	bool matches(const string& name) const;
 	Path default_directory(Context* ctx) const;
-	std::function<void*(const string&)> get_global_symbol;
+
+	base::result<shared<Module>> load_module(const Path& filename, CompilerFlags flags=CompilerFlags::None);
+	base::result<shared<Module>> create_module_for_source(const string& source, const Path& filename, CompilerFlags flags=CompilerFlags::None);
+	shared<Module> create_empty_module(const Path& filename);
 };
 
 struct Context : IContext {
 	Array<TypeCast> type_casts;
 	owned<TemplateManager> template_manager;
-	owned<ExternalLinkData> external;
+	owned<Package> global_package;
 	shared_array<Module> created_modules;
 
 	shared_array<Operator> global_operators;
@@ -83,7 +89,6 @@ struct Context : IContext {
 	};
 	Array<PackageInit> package_inits;
 	void register_package_init(const string& name, const Path& dir, std::function<void(IExporter*)> f) override;
-	owned<Package> dummy_package;
 
 	Context();
 	~Context() override;

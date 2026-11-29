@@ -19,6 +19,7 @@ struct Context;
 
 struct ExternalLinkData {
 	Context* context;
+	Package* package;
 	struct ExternalLink {
 		string name;
 		void* pointer;
@@ -39,7 +40,7 @@ struct ExternalLinkData {
 	};
 	Array<ClassSize> class_sizes;
 
-	explicit ExternalLinkData(Context* c);
+	explicit ExternalLinkData(Package* p);
 
 	void reset();
 	void link(const string& name, void* pointer);
@@ -79,7 +80,7 @@ public:
 	Context* secret_lib_context;
 	CommonTypes* x_common_types;
 
-	Exporter(Context* ctx, Package* package);
+	explicit Exporter(Package* package);
 	~Exporter() override;
 	void package_info(const string& name, const string& version) override;
 	void declare_class_size(const string& name, int size) override;

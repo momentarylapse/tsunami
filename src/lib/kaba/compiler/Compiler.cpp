@@ -280,7 +280,7 @@ void Compiler::allocate_memory() {
 }
 
 void Compiler::_map_global_variables_to_memory(char *mem, int &offset, char *address, const Class *name_space) {
-	auto external = context->external.get();
+	auto external = module->package->external.get();
 	for (auto *v: weak(name_space->static_variables)) {
 		if (v->is_extern()) {
 			auto m = external->get_link(v->cname(name_space, name_space->owner->base_class));
@@ -613,7 +613,7 @@ DynamicLibraryImport *get_dynamic_lib(const string &libname, Module *s) {
 }
 
 void parse_magic_linker_string(SyntaxTree *s) {
-	auto external = s->module->context->external.get();
+	auto external = s->module->package->external.get();
 	for (auto *c: weak(s->base_class->constants))
 		if (c->name == "KABA_LINK" and c->type == common_types.string) {
 			DynamicLibraryImport *d = nullptr;
@@ -890,7 +890,7 @@ void Compiler::compile_functions(char *oc, int &ocs) {
 	auto *list = new Asm::InstructionWithParamsList(0);
 	Array<int> func_offset;
 
-	auto external = context->external.get();
+	auto external = module->package->external.get();
 
 	// link external functions
 	int func_no = 0;
